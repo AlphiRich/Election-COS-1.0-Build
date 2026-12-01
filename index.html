@@ -275,6 +275,9 @@
         }
         .status-dot.live { background: #2F7E4A; }
 
+        .brand-film { margin: 0 0 24px; border-radius: 12px; overflow: hidden; background: #1B2A4A; aspect-ratio: 16/9; }
+        .brand-film video { display: block; width: 100%; height: 100%; object-fit: cover; }
+
         @media (max-width: 640px) {
             body { padding: 20px; }
             .product-card { padding: 20px; }
@@ -287,6 +290,19 @@
         <h1>Innovation ConsultIt</h1>
         <p>knowledge to action</p>
     </div>
+
+    <!-- Brand film (16:9, 10 s). Muted autoplay; paused for reduced-motion users. -->
+    <figure class="brand-film">
+        <video id="brandFilm" autoplay muted loop playsinline controls preload="metadata"
+               poster="assets/video/ic-brand-film-poster.jpg" aria-label="Innovation Consult brand film">
+            <source src="assets/video/ic-brand-film.mp4" type="video/mp4">
+        </video>
+    </figure>
+    <script>
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            var f = document.getElementById('brandFilm'); f.removeAttribute('autoplay'); f.pause();
+        }
+    </script>
 
     <button class="open-manual-btn" id="openManualBtn">📖 Open Operations Manual Overview</button>
 
