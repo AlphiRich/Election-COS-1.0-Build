@@ -6,6 +6,9 @@ import { fieldActions, holderKey, scopedWardNumber, seatDots, wardsToWatch } fro
 
 const ward = (n: number, margin: number): WardLine => ({
   ward: n,
+  // Synthetic on purpose: todayModel never reads wardId, so the fixture
+  // carries no real MDB ward code.
+  wardId: `TEST-WARD-${n}`,
   leader: 'A',
   leaderShare: 50,
   runnerUp: 'B',
