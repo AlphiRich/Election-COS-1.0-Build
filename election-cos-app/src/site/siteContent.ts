@@ -95,6 +95,12 @@ export function whatsAppHref(subject: string): string {
   return `https://wa.me/${SITE.whatsApp.e164}?text=${encodeURIComponent(subject)}`;
 }
 
+/**
+ * The ward casework page. The path is kept from the withdrawn councillor offer so links already shared still land on
+ * the page that now explains the municipal pilot.
+ */
+export const CASEWORK_PATH = '/casework-tracker';
+
 export interface NavItem {
   label: string;
   href: string;
@@ -141,11 +147,18 @@ export const SITE_NAV: NavGroup[] = [
   {
     label: 'For Campaigns',
     items: [
-      { label: 'Campaign OS', href: '/for-campaigns', hint: 'The product for parties and councillors' },
-      { label: 'Casework Tracker', href: '/casework-tracker' },
+      { label: 'Campaign OS', href: '/for-campaigns', hint: 'The product for parties and independent candidates' },
       { label: 'Packages', href: '/packages' },
       { label: 'Compliance', href: '/compliance' },
     ],
+  },
+  /*
+   * Ward casework is a separate product for municipalities (E06), not part of the campaign product, so it has its own
+   * group rather than a place under For Campaigns. It is in development and nothing in it is for sale.
+   */
+  {
+    label: 'For Municipalities',
+    items: [{ label: 'Ward Casework Pilot', href: CASEWORK_PATH, hint: 'In development: a municipal pilot proposed with SALGA' }],
   },
 ];
 
@@ -159,18 +172,23 @@ export const SITE_NAV: NavGroup[] = [
  * silently changed its headline on a date nobody can see would be worse
  * than one somebody edits deliberately.
  */
-export type Season = 'casework' | 'pre-election';
+export type Season = 'between-elections' | 'pre-election';
 
-export const SEASON: Season = 'casework';
+/**
+ * Between elections since 8 December 2026. The season before it sold ward casework to councillors; that offer was
+ * withdrawn (decisions E2b and D11), and ward casework is now a separate product for municipalities, in development, on
+ * its own page. The campaign product's hero sells the campaign product only.
+ */
+export const SEASON: Season = 'between-elections';
 
 export const HERO = {
-  casework: {
-    eyebrow: 'Casework Season · From 5 November 2026',
-    line: 'Every Case, Followed Through.',
-    sub: 'Doorstep complaints become signed referrals to the municipality, tracked to resolution.',
-    cta: 'See the Casework Tracker',
-    ctaHref: '/casework-tracker',
-    band: 'R2,500 per Ward a Month',
+  'between-elections': {
+    eyebrow: 'Campaign Software · Between Elections',
+    line: 'Comply Before You Campaign.',
+    sub: 'Party-funding tracking, POPIA-by-design voter contact and offline field operations, for every party and independent on the same terms.',
+    cta: 'See the Platform',
+    ctaHref: '/for-campaigns#pillars',
+    band: 'Set Up Your Wards Before the Next Campaign',
   },
   'pre-election': {
     eyebrow: 'Election Season',
@@ -192,10 +210,10 @@ export interface Audience {
 
 export const AUDIENCES: Audience[] = [
   {
-    title: 'Ward Councillors and Caucus Offices',
-    blurb: "Follow every resident's complaint from the doorstep to the municipality and back.",
-    linkLabel: 'Casework Tracker',
-    href: '/casework-tracker',
+    title: 'Campaign Teams and Canvassers',
+    blurb: 'Capture door to door on a phone, offline, with consent recorded before anything is stored.',
+    linkLabel: 'What Is in the App',
+    href: '/whats-in-the-app',
     icon: 'office',
   },
   {
@@ -281,7 +299,54 @@ export const PLEDGE = [
   'Invented examples only',
 ];
 
-/* --------------------------------------------------------- casework */
+/* ------------------------------------------------- safeguards (campaign app) */
+
+/** Three safeguards of the campaign application, shown on What Is in the App. Each is a built pillar above. */
+export const FIELD_SAFEGUARDS = [
+  {
+    title: 'Works Offline',
+    body: 'Capture through load-shedding and rural dead zones. It syncs when signal returns.',
+  },
+  {
+    title: 'Ward-Scoped Access',
+    body: 'Each person sees only the wards they are assigned to.',
+  },
+  {
+    title: 'POPIA by Design',
+    body: 'Consent recorded before storage. Numbers masked. Suppression on request.',
+  },
+];
+
+/* --------------------------------------------- ward casework (E06, for municipalities) */
+
+/**
+ * Ward casework is a separate product, sold to municipalities, and it is not built.
+ *
+ * Until 8 December 2026 this site sold a "Councillor Casework Tracker" to ward councillors at a monthly price per ward.
+ * The director withdrew that offer (decisions E2b and D11 of 8 Dec 2026): councillors are users of ward casework, not
+ * its buyers, and the product is being developed for municipalities as Elephant E06, with a pilot proposed through
+ * SALGA. Every line below is taken from the E06 white paper (IC-SB4-TWP-001: its executive summary, scope and decisions
+ * D1 to D11). Nothing is described as built except the Election Campaign OS platform parts the paper marks In use, and
+ * no price is published: the pilot is sponsor-funded (D8). `claimsGate.test.ts` fails if a casework price, a councillor
+ * purchase offer or the old ward-commitment sales target comes back.
+ */
+export const CASEWORK_OFFER = {
+  name: 'Ward Casework and Service Delivery Platform',
+  audience: 'For Municipalities',
+  status: 'In development: pilot proposed with SALGA',
+  summary:
+    "It is designed to turn a resident's service problem into a signed referral to the right municipal department, track it to resolution, and report ward and municipal performance to the Speaker, the municipal manager, provincial COGTA and SALGA.",
+  roles: 'Councillors and ward committees use it; municipalities buy it; SALGA champions it.',
+  notBuilt:
+    'The casework module itself is not yet built. It is planned on platform parts already built and tested as code in Election Campaign OS: offline capture and sync, server-decided access, municipality and ward scoping, and a hash-chained audit log.',
+  cta: 'Register Interest in the Municipal Pilot',
+} as const;
+
+/** The interest a pilot enquiry is filed under. `functions/src/enquiry.ts` accepts the same string. */
+export const CASEWORK_PILOT_INTEREST = 'Municipal casework pilot: register interest';
+
+/** The existing contact form, with the pilot interest selected. No new form and no new data. */
+export const CASEWORK_INTEREST_HREF = `/contact?interest=${encodeURIComponent(CASEWORK_PILOT_INTEREST)}`;
 
 export interface CaseStep {
   n: string;
@@ -289,67 +354,70 @@ export interface CaseStep {
   body: string;
 }
 
+/** How a case is designed to move (white paper sections 4, 10 and 11). A design, not a description of a built system. */
 export const CASE_STEPS: CaseStep[] = [
-  { n: '01', title: 'Report', body: 'A canvasser or the office logs the complaint at the door, online or offline.' },
-  { n: '02', title: 'Triage', body: 'The office sorts it by service: water, electricity, roads, safety.' },
-  { n: '03', title: 'Authorise', body: 'The councillor approves what goes out under their name.' },
-  { n: '04', title: 'Signed Referral', body: 'A signed, hashed PDF goes to the right municipal department.' },
-  { n: '05', title: 'Tracked to Resolution', body: 'The case stays open until it is resolved, and the resident is told.' },
+  {
+    n: '01',
+    title: 'Capture',
+    body: "The councillor's office or a ward committee member logs the problem, with or without signal.",
+  },
+  { n: '02', title: 'Triage', body: 'Staff sort it by service. Software may suggest a category; a person decides.' },
+  {
+    n: '03',
+    title: 'Authorise',
+    body: 'The councillor authorises every referral, or a named delegate under a recorded delegation.',
+  },
+  { n: '04', title: 'Signed Referral', body: 'A signed referral goes to the right municipal department.' },
+  {
+    n: '05',
+    title: 'Tracked to Resolution',
+    body: "The case stays open against the municipality's own service standards until it closes with an outcome.",
+  },
 ];
 
-/**
- * The example case on the hero card and the referral facsimile.
- *
- * Invented ward, office and municipality, and labelled as such on every
- * surface it appears. The canvas is explicit that all case examples use
- * invented wards — this product does not put a real resident's complaint
- * on a sales page.
- */
-export const EXAMPLE_CASE = {
-  reference: 'CASE EX-0417',
-  referralReference: 'REF EX-2026-0417',
-  title: 'Streetlights Out on Four Blocks',
-  where: 'Ward 07, Example Local Municipality · reported at the door',
-  office: "Ward 07 Councillor's Office",
-  hash: 'sha256 9f3a…c21e',
-  disclaimer: 'Example · invented ward and data',
-  timeline: [
-    { label: 'Reported', detail: 'by canvasser', at: '06 Nov 09:12', current: false },
-    { label: 'Triaged', detail: '· electricity', at: '06 Nov 11:40', current: false },
-    { label: 'Authorised', detail: 'by ward councillor', at: '06 Nov 16:05', current: false },
-    { label: 'Signed Referral', detail: 'sent to municipality', at: '07 Nov 08:30', current: false },
-    { label: 'Tracking', detail: '· day 3 of 14', at: 'Open', current: true },
+/** The principles the platform is designed to (white paper sections 6 and 13, decisions D1 and D9). */
+export const CASEWORK_PRINCIPLES = [
+  {
+    title: 'Separate From Campaign Software',
+    body: 'Planned as its own product, in its own cloud project and under its own name, with no party, campaign or voter data and no data path to Election Campaign OS.',
+  },
+  {
+    title: 'People Decide',
+    body: 'The councillor authorises every referral and officials close cases. Software only suggests a category or drafts text.',
+  },
+  {
+    title: 'The Municipality Owns Its Data',
+    body: "The municipality is the responsible party under POPIA and Innovation Consult its operator. Records are kept for as long as the municipality's own records schedule requires.",
+  },
+];
+
+/** The scope proposed for the pilot (white paper section 5; decisions D7 and D10). */
+export const PILOT_SCOPE = {
+  in: [
+    'Case capture, triage, councillor authorisation, signed referral and routing to municipal departments, with service standards and escalation',
+    'Ward committee records: members, meetings, attendance, minutes, resolutions and reports',
+    'Dashboards for the Speaker, the municipal manager, provincial COGTA and SALGA',
+    'English and Setswana',
   ],
-} as const;
-
-export const CASEWORK_FEATURES = [
-  {
-    title: 'Works Offline',
-    body: 'Capture cases through load-shedding and rural dead zones. They sync when signal returns.',
-    icon: 'offline' as const,
-  },
-  {
-    title: 'Ward-Scoped Access',
-    body: 'Each person sees only the wards they are assigned to.',
-    icon: 'shield' as const,
-  },
-  {
-    title: 'POPIA by Design',
-    body: 'Consent recorded before storage. Numbers masked. Suppression on request.',
-    icon: 'lock' as const,
-  },
-];
+  out: ['A public resident portal or WhatsApp reporting', 'Any election or campaign function'],
+};
 
 export const CASEWORK_FAQ = [
   {
-    q: 'What Does It Cost?',
-    a: 'R2,500 per ward a month, the full price (no VAT is charged). The same price for every party and every independent councillor.',
+    q: 'Can a Municipality Buy It Now?',
+    a: 'Not yet. The platform is in development and its casework module is not yet built. A pilot is proposed with SALGA. No price is published.',
   },
-  { q: 'How Does Onboarding Work?', a: '[ONBOARDING STEPS AND TIMELINE]' },
-  { q: 'Who Owns the Case Data?', a: '[DATA OWNERSHIP ANSWER, AS IN THE TERMS]' },
   {
-    q: 'What Happens to the Data If a Councillor Leaves Office?',
-    a: '[HANDOVER AND RETENTION ANSWER, AS IN THE TERMS]',
+    q: 'Who Buys It, and Who Uses It?',
+    a: 'Municipalities buy it, with provincial COGTA and treasuries as possible sponsors, and SALGA champions it. Councillors, their offices, ward committees and municipal departments use it. It is not sold to councillors.',
+  },
+  {
+    q: 'Is It Part of Election Campaign OS?',
+    a: 'No. It is planned as a separate product with its own name, cloud project and terms, and with no party, campaign or voter data. It reuses tested platform code, not campaign data.',
+  },
+  {
+    q: 'Who Owns the Case Data?',
+    a: '[DATA OWNERSHIP ANSWER, AS IN THE TERMS]',
   },
 ];
 
@@ -461,14 +529,11 @@ export const PACKAGES: Package[] = [
     unit: 'scoped with you',
     href: '/contact',
   },
-  {
-    buyer: "Ward Councillor's Office",
-    pkg: 'Councillor Casework Tracker',
-    price: 'R2,500',
-    unit: 'per ward a month',
-    href: '/casework-tracker',
-  },
 ];
+
+/** Said under the price list, so nobody reads ward casework as missing from it by accident. */
+export const PACKAGES_CASEWORK_NOTE =
+  'Ward casework for municipalities is a separate product, in development, and is not on this price list.';
 
 /**
  * Innovation Consult is below the SARS compulsory VAT registration threshold
@@ -484,18 +549,20 @@ export const CONTACT_ROLES = [
   'Caucus office',
   'Party structure',
   'Independent candidate',
+  'Municipality or government body',
   'Media or academic',
   'Other',
 ];
 
+/** Each one must also be in `functions/src/enquiry.ts` INTERESTS, or the enquiry service refuses it. */
 export const CONTACT_INTERESTS = [
-  'Councillor Casework Tracker',
   'Ward licence',
   'Municipal package',
   'Provincial package',
   'PPFA add-on consultation',
   'Capability and Limitations Statement',
   'Commission a research report',
+  CASEWORK_PILOT_INTEREST,
 ];
 
 /** The consent wording version, recorded with every submission. */

@@ -132,7 +132,7 @@ export const MODULES: ModuleDefinition[] = [
     bundled: false,
     gatedCapabilities: [],
     description:
-      'Post-election constituency casework, bought per ward. Not built here yet.',
+      'Ward casework is not sold here: it is being developed as a separate product for municipalities, which buy it, and councillors are its users. Not built here yet.',
   },
   {
     key: 'voter-verification',

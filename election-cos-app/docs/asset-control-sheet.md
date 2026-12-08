@@ -4899,6 +4899,13 @@ it, and needs no third-party tag anywhere near a voter record.
   31 January 2027.** Outreach to winning ward councillors and caucus
   offices from 5 November 2026. The site's casework season already
   opens on that date.
+  **Withdrawn 8 December 2026** (director, decisions E2b and D11):
+  the councillor casework offer and this gate are retired. Ward
+  casework is now Elephant E06, sold to municipalities with a pilot
+  proposed through SALGA; councillors are users, not buyers. The site
+  no longer carries the price, the councillor offer or this target
+  (`claimsGate.test.ts` guards it). See the design-decision log,
+  "Ward casework repositioned".
 - Polling day 4 November 2026. Everything in §42.1–42.2 is public-site
   work and touches nothing a campaign uses next week.
 

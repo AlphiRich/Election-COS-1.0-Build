@@ -12,7 +12,7 @@
 import { Link } from 'react-router-dom';
 import {
   AUDIENCES,
-  EXAMPLE_CASE,
+  EXAMPLE_DONOR,
   HERO,
   PILLARS,
   PLEDGE,
@@ -26,7 +26,7 @@ import { CtaBand, Eyebrow, SiteCard, SiteSection, StatusBadge, WhatsAppIcon } fr
 import { SiteVideo } from '../SiteVideo';
 
 const ENQUIRY = 'Election Campaign OS enquiry';
-const hero = HERO[SEASON === 'casework' ? 'casework' : 'pre-election'];
+const hero = HERO[SEASON];
 
 function AudienceIcon({ kind }: { kind: 'office' | 'grid' | 'person' }) {
   const common = {
@@ -88,35 +88,33 @@ export function SiteForCampaigns() {
             </div>
           </div>
 
-          {/* The example case, as a card lifted off the ink field. */}
+          {/*
+           * The funding alert, as a card lifted off the ink field. This used to be a ward casework example; casework is
+           * now a separate product for municipalities, so the campaign page shows a campaign screen.
+           */}
           <figure className="m-0 flex flex-col gap-[18px] rounded-[10px] bg-paper p-7 text-ink shadow-[0_24px_48px_rgba(0,0,0,0.25)]">
             <div className="flex flex-wrap items-baseline justify-between gap-3">
-              <span className="font-mono text-site-caption font-medium">{EXAMPLE_CASE.reference}</span>
-              <span className="text-site-micro text-slate">{EXAMPLE_CASE.disclaimer}</span>
+              <span className="font-mono text-site-caption font-medium">{EXAMPLE_DONOR.reference}</span>
+              <span className="text-site-micro text-slate">{EXAMPLE_DONOR.disclaimer}</span>
             </div>
-            <div>
-              <p className="m-0 font-site-display text-site-h5">{EXAMPLE_CASE.title}</p>
-              <p className="mb-0 mt-1 text-site-sm text-slate">{EXAMPLE_CASE.where}</p>
+            <div className="flex flex-col gap-2">
+              <div className="flex justify-between font-mono text-site-caption">
+                <span>{EXAMPLE_DONOR.amount}</span>
+                <span>{EXAMPLE_DONOR.line}</span>
+              </div>
+              <div
+                role="img"
+                aria-label={`${EXAMPLE_DONOR.amount} of the ${EXAMPLE_DONOR.line}, ${EXAMPLE_DONOR.percent} percent`}
+                className="h-3.5 overflow-hidden rounded-full bg-line"
+              >
+                <div className="h-full bg-ink" style={{ width: `${EXAMPLE_DONOR.percent}%` }} />
+              </div>
             </div>
-            <ol className="m-0 flex list-none flex-col border-l-2 border-line p-0">
-              {EXAMPLE_CASE.timeline.map((step) => (
-                <li
-                  key={step.label}
-                  className={
-                    step.current
-                      ? '-ml-[3px] flex justify-between gap-3 border-l-4 border-gold bg-white py-2 pl-4 text-site-sm'
-                      : 'flex justify-between gap-3 py-2 pl-[18px] text-site-sm'
-                  }
-                >
-                  <span>
-                    <strong>{step.label}</strong> {step.detail}
-                  </span>
-                  <span className="font-mono text-site-micro text-slate">{step.at}</span>
-                </li>
-              ))}
-            </ol>
-            <figcaption className="border-t border-line pt-3 font-mono text-site-nano text-slate">
-              Referral integrity hash · {EXAMPLE_CASE.hash}
+            <p className="m-0 rounded-md border border-gold bg-white px-3.5 py-3 text-site-sm">
+              <strong>Alert:</strong> {EXAMPLE_DONOR.alert}
+            </p>
+            <figcaption className="border-t border-line pt-3 text-site-micro text-slate">
+              {EXAMPLE_DONOR.caption}
             </figcaption>
           </figure>
         </div>
@@ -249,9 +247,9 @@ export function SiteForCampaigns() {
       <CtaBand
         headingId="cta-h"
         heading={hero.band}
-        note={`${VAT_NOTE} Pilot price on record.`}
+        note={VAT_NOTE}
       >
-        <a href={whatsAppHref('Casework Tracker enquiry')} className="site-btn-primary">
+        <a href={whatsAppHref(ENQUIRY)} className="site-btn-primary">
           Talk to Us
         </a>
         <Link to="/packages" className="site-btn-outline-paper">
