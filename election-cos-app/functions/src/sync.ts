@@ -36,6 +36,15 @@
  *     whole batch would roll all forty back on one conflict, which is the
  *     all-or-nothing behaviour the contract explicitly forbids.
  *
+ * 4. AUTHORISATION IS RE-CHECKED HERE, NOT ASSUMED (security review
+ *    2026-11-30, H1). The Admin SDK skips firestore.rules, so every
+ *    operation passes `syncAuthz.ts` first: the second factor (`mfaOK`),
+ *    the capability for the collection and action (`cap`), and the ward
+ *    scope of BOTH the stored record and the record as it would be after
+ *    the write (`inScope`). Payloads are cut to a per-entity field
+ *    allow-list. The changes feed is filtered to the caller's scope and to
+ *    the entities they hold a view capability for.
+ *
  * WHAT IS STILL NOT PROVEN
  *
  * This has not run against Firestore. No project in this build has ever
@@ -55,9 +64,21 @@ import { getAuth } from 'firebase-admin/auth';
 import { getApps, initializeApp } from 'firebase-admin/app';
 import { REGION } from './region';
 import {
+  createDefaults,
+  hasCap,
+  inScope,
+  mfaOK,
+  prepareOperation,
+  readCapability,
+  scopeFilters,
+  type SyncCallerClaims,
+} from './syncAuthz';
+import {
+  SYNC_ENTITIES,
   collectionFor,
   planOperation,
   validateBatch,
+  validateOperation,
   type ServerDocument,
   type SyncConflict,
   type SyncOperation,
@@ -72,11 +93,7 @@ const IDEMPOTENCY_TTL_MS = 24 * 60 * 60 * 1000;
 /** Server-side changes returned per batch. Bounded so one reply cannot be unbounded. */
 const MAX_CHANGES_RETURNED = 200;
 
-interface Caller {
-  uid: string;
-  tenantId: string;
-  caps: string[];
-}
+type Caller = SyncCallerClaims;
 
 /**
  * Derive the caller from the bearer token.
@@ -84,22 +101,34 @@ interface Caller {
  * Returns a string on failure rather than throwing, so the handler can
  * answer 401 with a reason instead of a stack trace.
  */
-async function callerFrom(authorization: string | undefined): Promise<Caller | string> {
+async function callerFrom(
+  authorization: string | undefined,
+): Promise<Caller | { status: 401 | 403; error: string }> {
   const match = /^Bearer\s+(.+)$/i.exec(authorization ?? '');
-  if (!match) return 'Missing Authorization: Bearer <Firebase ID token>.';
+  if (!match) return { status: 401, error: 'Missing Authorization: Bearer <Firebase ID token>.' };
   try {
     const token = await getAuth().verifyIdToken(match[1], true);
     const tenantId = typeof token.tenantId === 'string' ? token.tenantId : '';
     if (!tenantId) {
-      return 'This account has no tenant assigned yet, so there is nowhere to sync to.';
+      return { status: 403, error: 'This account has no tenant assigned yet, so there is nowhere to sync to.' };
     }
-    return {
+    const caller: Caller = {
       uid: token.uid,
       tenantId,
       caps: Array.isArray(token.caps) ? (token.caps as string[]) : [],
+      geoScope: token.geoScope,
+      wardScope: token.wardScope,
+      vdScope: token.vdScope,
+      mfaRequired: token.mfaRequired,
+      mfaUntil: token.mfaUntil,
     };
+    // Same gate as firestore.rules tenantOK(): no second factor, no data.
+    if (!mfaOK(caller, Date.now() / 1000)) {
+      return { status: 403, error: 'Finish the SMS sign-in code before syncing.' };
+    }
+    return caller;
   } catch (error) {
-    return `Token rejected: ${error instanceof Error ? error.message : 'unknown reason'}`;
+    return { status: 401, error: `Token rejected: ${error instanceof Error ? error.message : 'unknown reason'}` };
   }
 }
 
@@ -110,8 +139,8 @@ export const sync = onRequest({ region: REGION, cors: true }, async (req, res) =
   }
 
   const caller = await callerFrom(req.headers.authorization);
-  if (typeof caller === 'string') {
-    res.status(401).json({ error: caller });
+  if ('error' in caller) {
+    res.status(caller.status).json({ error: caller.error });
     return;
   }
 
@@ -135,7 +164,14 @@ export const sync = onRequest({ region: REGION, cors: true }, async (req, res) =
   // Replay a stored response rather than reapplying the batch.
   const stored = await idempotencyRef.get();
   if (stored.exists) {
-    const record = stored.data() as { response?: unknown; expiresAtMs?: number } | undefined;
+    const record = stored.data() as { response?: unknown; expiresAtMs?: number; uid?: string } | undefined;
+    // A stored response holds the original caller's changes feed. Replay it
+    // only to that caller; anyone else reusing the key is refused rather
+    // than handed another user's scoped data.
+    if (record?.uid && record.uid !== caller.uid && (record.expiresAtMs ?? 0) > Date.now()) {
+      res.status(409).json({ error: 'idempotencyKey already used by another account; generate a new one.' });
+      return;
+    }
     if (record?.response && (record.expiresAtMs ?? 0) > Date.now()) {
       res.status(200).json({ ...(record.response as object), replayed: true });
       return;
@@ -167,7 +203,7 @@ export const sync = onRequest({ region: REGION, cors: true }, async (req, res) =
     }
   }
 
-  const { changes, nextSince } = await changesSince(tenant, body.since, serverNow);
+  const { changes, nextSince } = await changesSince(tenant, caller, body.since, serverNow);
 
   const response = { accepted, rejected, conflicts, changes, nextSince };
 
@@ -206,6 +242,9 @@ async function applyOne(
     const snapshot = await transaction.get(ref);
     const existing = snapshot.exists ? (snapshot.data() as ServerDocument) : null;
 
+    const structural = validateOperation(operation);
+    if (structural) return { rejected: { seq: operation.seq, ...structural } };
+
     // A document that exists under another tenant is not this caller's to
     // write. Defence in depth: the path is already tenant-scoped, so this
     // can only fire if a document was written with the wrong tenantId.
@@ -220,7 +259,12 @@ async function applyOne(
       };
     }
 
-    const plan = planOperation(operation, existing, serverNow, caller.uid);
+    // H1: allow-list, capability, and ward scope of the stored record and
+    // of the record as it would be after this write. See syncAuthz.ts.
+    const prepared = prepareOperation(caller, operation, existing);
+    if ('problem' in prepared) return { rejected: { seq: operation.seq, ...prepared.problem } };
+
+    const plan = planOperation({ ...operation, payload: prepared.payload }, existing, serverNow, caller.uid);
 
     if (plan.kind === 'REJECTED') return { rejected: plan.rejected };
     if (plan.kind === 'NOOP') return { conflict: plan.conflict };
@@ -228,6 +272,7 @@ async function applyOne(
     transaction.set(
       ref,
       {
+        ...(existing ? {} : createDefaults(operation.entity)),
         ...plan.write,
         tenantId: caller.tenantId,
         id: operation.entityId,
@@ -253,6 +298,7 @@ async function applyOne(
  */
 async function changesSince(
   tenant: DocumentReference,
+  caller: Caller,
   since: string | undefined,
   serverNow: string,
 ): Promise<{ changes: Record<string, unknown>[]; nextSince: string }> {
@@ -262,18 +308,26 @@ async function changesSince(
     return { changes: [], nextSince: serverNow };
   }
 
-  const changes: Record<string, unknown>[] = [];
-  const perEntity = Math.max(1, Math.floor(MAX_CHANGES_RETURNED / 4));
+  // H1: the feed is narrowed to the caller's ward/VD exactly as the read
+  // rules narrow a direct query. An unknown scope sees nothing.
+  const filters = scopeFilters(caller);
+  if (filters === null) return { changes: [], nextSince: serverNow };
 
-  for (const entity of ['voter', 'household', 'incident', 'diaryEntry'] as const) {
-    const snapshot = await tenant
-      .collection(collectionFor(entity))
-      .where('updatedAt', '>', since)
-      .orderBy('updatedAt')
-      .limit(perEntity)
-      .get();
+  const changes: Record<string, unknown>[] = [];
+  const perEntity = Math.max(1, Math.floor(MAX_CHANGES_RETURNED / SYNC_ENTITIES.length));
+
+  for (const entity of SYNC_ENTITIES) {
+    // Same read capability firestore.rules requires for the collection.
+    if (!hasCap(caller, readCapability(entity))) continue;
+    // WARD/VD callers need composite indexes (wardCode [, vdCode], updatedAt)
+    // on each collection; see firestore.indexes.json.
+    let query = tenant.collection(collectionFor(entity)).where('updatedAt', '>', since);
+    for (const filter of filters) query = query.where(filter.field, '==', filter.value);
+    const snapshot = await query.orderBy('updatedAt').limit(perEntity).get();
     for (const doc of snapshot.docs) {
       const data = doc.data();
+      // Defence in depth: never trust the query shape alone.
+      if (!inScope(caller, data)) continue;
       // Server bookkeeping is not the client's business and bloats the
       // reply on a metered connection.
       delete data._fieldUpdatedAt;

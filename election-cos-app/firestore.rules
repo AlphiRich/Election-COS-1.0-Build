@@ -80,6 +80,41 @@ service cloud.firestore {
       allow write: if false;
     }
 
+    // Security review 2026-11-30, H2. A write rule that tests scope on the
+    // incoming data alone lets a WARD or VD user overwrite another ward's
+    // record: send its id with their own wardCode and the check passes. On
+    // update the STORED record must be in scope as well, and the result must
+    // stay in scope, so a record can neither be taken from another ward nor
+    // moved out of the caller's own. Incidents already did this.
+    //
+    // TODO(decision): TENANT and MUNICIPALITY roles can still move a record
+    // between wards (both sides are in their scope). The review suggested
+    // making wardCode/vdCode immutable on update for everyone; that would
+    // also stop HQ correcting a mis-filed ward. Left movable for wide-scope
+    // roles until the owner decides.
+    function inScopeBefore(tid) {
+      return inScope(tid, resource.data);
+    }
+
+    function inScopeAfter(tid) {
+      return inScope(tid, request.resource.data);
+    }
+
+    function updateInScope(tid) {
+      return inScopeBefore(tid) && inScopeAfter(tid);
+    }
+
+    // The tenant field may not name another tenant on create, and may not
+    // change on update. Absent stays absent (older records), so this cannot
+    // reject a write the DAL makes today.
+    function tenantFieldOnCreate(tid) {
+      return request.resource.data.get('tenantId', tid) == tid;
+    }
+
+    function tenantFieldUnchanged() {
+      return request.resource.data.get('tenantId', null) == resource.data.get('tenantId', null);
+    }
+
     // Sales enquiries (Book a demo, report requests) are written by the
     // `submitEnquiry` Cloud Function with the Admin SDK and read by staff
     // in the console. No client, signed in or not, reads or writes them:
@@ -124,8 +159,10 @@ service cloud.firestore {
 
     match /tenants/{tid}/households/{householdId} {
       allow read: if tenantOK(tid) && cap('voters.view') && inScope(tid, resource.data);
-      allow create, update: if tenantOK(tid) && cap('voters.edit')
-                             && inScope(tid, request.resource.data);
+      allow create: if tenantOK(tid) && cap('voters.edit')
+                    && inScopeAfter(tid) && tenantFieldOnCreate(tid);
+      allow update: if tenantOK(tid) && cap('voters.edit')
+                    && updateInScope(tid) && tenantFieldUnchanged();
       allow delete: if false; // soft delete only (deletedAt)
     }
 
@@ -133,9 +170,12 @@ service cloud.firestore {
 
     match /tenants/{tid}/voters/{voterId} {
       allow read: if tenantOK(tid) && cap('voters.view') && inScope(tid, resource.data);
-      allow create, update: if tenantOK(tid) && cap('voters.edit')
-                             && inScope(tid, request.resource.data)
-                             && request.resource.data.popiaConsentGiven == true;
+      allow create: if tenantOK(tid) && cap('voters.edit')
+                    && inScopeAfter(tid) && tenantFieldOnCreate(tid)
+                    && request.resource.data.popiaConsentGiven == true;
+      allow update: if tenantOK(tid) && cap('voters.edit')
+                    && updateInScope(tid) && tenantFieldUnchanged()
+                    && request.resource.data.popiaConsentGiven == true;
       allow delete: if false; // soft delete only
     }
 
@@ -147,10 +187,14 @@ service cloud.firestore {
       // (src/dal/ports/diary.ts) — same defense-in-depth as incidents'
       // category check above, so a buggy/malicious client can't write an
       // arbitrary string a UI select wouldn't ever produce.
-      allow create, update: if tenantOK(tid) && cap('diary.edit')
-                             && inScope(tid, request.resource.data)
-                             && request.resource.data.activityType in
-                                ['CANVASS', 'RALLY', 'OBSERVATION', 'OTHER'];
+      allow create: if tenantOK(tid) && cap('diary.edit')
+                    && inScopeAfter(tid) && tenantFieldOnCreate(tid)
+                    && request.resource.data.activityType in
+                       ['CANVASS', 'RALLY', 'OBSERVATION', 'OTHER'];
+      allow update: if tenantOK(tid) && cap('diary.edit')
+                    && updateInScope(tid) && tenantFieldUnchanged()
+                    && request.resource.data.activityType in
+                       ['CANVASS', 'RALLY', 'OBSERVATION', 'OTHER'];
       allow delete: if false;
     }
 
@@ -163,9 +207,12 @@ service cloud.firestore {
 
     match /tenants/{tid}/gatherings/{gatheringId} {
       allow read: if tenantOK(tid) && cap('diary.view') && inScope(tid, resource.data);
-      allow create, update: if tenantOK(tid) && cap('diary.edit')
-                             && inScope(tid, request.resource.data)
-                             && request.resource.data.noticeStatus in ['NOT_LODGED', 'LODGED'];
+      allow create: if tenantOK(tid) && cap('diary.edit')
+                    && inScopeAfter(tid) && tenantFieldOnCreate(tid)
+                    && request.resource.data.noticeStatus in ['NOT_LODGED', 'LODGED'];
+      allow update: if tenantOK(tid) && cap('diary.edit')
+                    && updateInScope(tid) && tenantFieldUnchanged()
+                    && request.resource.data.noticeStatus in ['NOT_LODGED', 'LODGED'];
       allow delete: if false;
     }
 
@@ -254,7 +301,9 @@ service cloud.firestore {
 
     match /tenants/{tid}/tasks/{taskId} {
       allow read: if tenantOK(tid) && inScope(tid, resource.data);
-      allow create, update: if tenantOK(tid) && inScope(tid, request.resource.data);
+      // No capability check yet: that is finding M3, not fixed here.
+      allow create: if tenantOK(tid) && inScopeAfter(tid) && tenantFieldOnCreate(tid);
+      allow update: if tenantOK(tid) && updateInScope(tid) && tenantFieldUnchanged();
       allow delete: if false;
     }
 
