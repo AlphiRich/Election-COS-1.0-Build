@@ -290,7 +290,7 @@ export function SiteContact({ variant = 'contact' }: { variant?: 'contact' | 'de
                 </Field>
               </div>
               <p className="m-0 text-site-caption text-slate">
-                Needed for the Casework Tracker and ward packages.
+                Needed for ward packages and the municipal casework pilot.
               </p>
 
               {demo && (

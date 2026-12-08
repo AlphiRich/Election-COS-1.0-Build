@@ -22,7 +22,7 @@ describe('house Title Case', () => {
     expect(titleCase('POPIA and the PPFA')).toBe('POPIA and the PPFA');
     expect(titleCase('councils in eThekwini')).toBe('Councils in eThekwini');
     expect(titleCase('visit electioncos.co.za')).toBe('Visit electioncos.co.za');
-    expect(titleCase('R2,500 per ward a month')).toBe('R2,500 per Ward a Month');
+    expect(titleCase('R1,800 per ward licence')).toBe('R1,800 per Ward Licence');
   });
 
   it('capitalises each part of a hyphenated word, and leaves dashes alone', () => {

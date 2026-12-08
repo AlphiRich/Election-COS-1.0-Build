@@ -9,8 +9,8 @@
  * contain.
  */
 import { Link } from 'react-router-dom';
-import { CASEWORK_FEATURES, CASE_STEPS, PILLARS, whatsAppHref } from '../siteContent';
-import { Eyebrow, SiteCard, SiteSection, StatusBadge } from '../SiteChrome';
+import { FIELD_SAFEGUARDS, PILLARS, whatsAppHref } from '../siteContent';
+import { Eyebrow, SiteSection, StatusBadge } from '../SiteChrome';
 import { SiteVideo } from '../SiteVideo';
 
 export function SiteWhatsInTheApp() {
@@ -18,11 +18,11 @@ export function SiteWhatsInTheApp() {
     <>
       <SiteSection className="pb-8 pt-[88px]">
         <div className="flex max-w-[760px] flex-col gap-4">
-          <Eyebrow>For Councillors, Ward Offices and Parties</Eyebrow>
+          <Eyebrow>For Parties, Independents and Campaign Teams</Eyebrow>
           <h1 className="m-0 font-site-display text-site-h3 md:text-site-h2">What Is in the App</h1>
           <p className="m-0 text-site-lead">
-            The voter tools on this site are free. The app behind them is what a ward office or a
-            party uses between elections, and what residents notice as faster answers.
+            The voter tools on this site are free. The app behind them is what a party or an
+            independent candidate uses to run field operations and keep campaign records in order.
           </p>
         </div>
       </SiteSection>
@@ -53,22 +53,6 @@ export function SiteWhatsInTheApp() {
             </article>
           ))}
         </div>
-      </SiteSection>
-
-      <SiteSection labelledBy="case-h" className="pb-10">
-        <SiteCard className="flex flex-col gap-5 p-8">
-          <h2 id="case-h" className="m-0 font-site-display text-site-h4">
-            What a Resident’s Complaint Goes Through
-          </h2>
-          <ol className="m-0 grid list-none grid-cols-[repeat(auto-fit,minmax(min(100%,200px),1fr))] gap-4 p-0">
-            {CASE_STEPS.map((s) => (
-              <li key={s.n} className="min-w-0 border-l-[3px] border-ink pl-4">
-                <p className="m-0 font-semibold">{s.title}</p>
-                <p className="mb-0 mt-1 text-site-sm text-slate">{s.body}</p>
-              </li>
-            ))}
-          </ol>
-        </SiteCard>
       </SiteSection>
 
       <SiteSection labelledBy="free-h" className="pb-10">
@@ -128,7 +112,7 @@ export function SiteWhatsInTheApp() {
           Built to Work in the Field and to Keep Data Safe
         </h2>
         <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,240px),1fr))] gap-4">
-          {CASEWORK_FEATURES.map((f) => (
+          {FIELD_SAFEGUARDS.map((f) => (
             <div key={f.title} className="min-w-0 rounded-[10px] border border-line bg-white p-6">
               <p className="m-0 font-semibold">{f.title}</p>
               <p className="mb-0 mt-1 text-site-sm text-slate">{f.body}</p>

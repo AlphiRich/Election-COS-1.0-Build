@@ -145,7 +145,7 @@ import {
 const SUBJECTS: Record<string, string> = {
   '/': 'Election Campaign OS enquiry',
   '/for-campaigns': 'Election Campaign OS enquiry',
-  '/casework-tracker': 'Casework Tracker enquiry',
+  '/casework-tracker': 'Municipal casework pilot enquiry',
   '/compliance': 'Compliance enquiry',
   '/packages': 'Packages enquiry',
   '/contact': 'Election Campaign OS enquiry',

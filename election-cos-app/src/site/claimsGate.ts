@@ -65,3 +65,25 @@ export const PARTY_NAMES: readonly RegExp[] = [
   /\bInkatha\b/i,
   /\bPatriotic Alliance\b/i,
 ];
+
+/**
+ * The withdrawn councillor casework offer (decisions E2b and D11, 8 Dec 2026).
+ *
+ * The site once sold a ward casework product that was never built to ward councillors, at a monthly price per ward,
+ * and the sales plan behind it set a target of paid ward commitments by a date. Councillors are now users of ward
+ * casework, not its buyers; municipalities buy it, and it is in development with a pilot proposed through SALGA. None of
+ * the old offer may come back: its price, its price unit, its product name, its purchase buttons or the sales target.
+ * Negated wording ("no price is published", "it is not sold to councillors") is allowed and must stay allowed.
+ */
+export const WITHDRAWN_CASEWORK_OFFER: readonly RegExp[] = [
+  /\bR\s?2[ ,]?500\b/i,
+  /\bper ward (?:a|per) month\b/i,
+  /\bCasework Tracker\b/i,
+  /\bRequest a Tracker Call\b/i,
+  /\bStart With One Ward\b/i,
+  /\b(?:50|fifty) (?:paid )?wards?\b/i,
+  /\bward commitments?\b/i,
+];
+
+/** Any rand amount. Ward casework publishes no price (decision D8: a sponsor-funded pilot), so none may appear in it. */
+export const RAND_AMOUNT = /\bR\s?\d/;
