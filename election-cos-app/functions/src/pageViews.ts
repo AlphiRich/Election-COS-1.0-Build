@@ -57,6 +57,7 @@ export const PAGE_VIEW_ROUTES: readonly string[] = [
   '/analytics/drill-down',
   '/analytics/hub',
   '/analytics/lge-2026-results',
+  '/analytics/backtest',
   '/analytics/lge-2026-party',
   '/analytics/voter-intelligence',
   '/analytics/polls',

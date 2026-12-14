@@ -9,6 +9,7 @@ import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { ENGINE_MIRRORS, renderMirror, type MirrorSpec } from './agentEngineMirror';
 import { NW_SEATS_2026_DEST, renderNwSeats2026 } from './agentBaseline2026';
+import { NW405_WARDS_2026_DEST, renderNw405Wards2026 } from './agentWards2026';
 
 const ROOT = path.resolve(__dirname, '..', '..', '..'); // src/modules/analytics -> election-cos-app
 const read = (rel: string) => readFileSync(path.join(ROOT, rel), 'utf-8').replace(/\r\n/g, '\n');
@@ -22,6 +23,16 @@ describe('the agent’s mirrored seat engine is in sync with the source', () => 
 
   it(`${NW_SEATS_2026_DEST} matches the certified 2026 pipeline — run \`npm run gen:agent-engine\` if this fails`, () => {
     expect(read(NW_SEATS_2026_DEST)).toBe(renderNwSeats2026());
+  });
+
+  it(`${NW405_WARDS_2026_DEST} matches the certified 2026 pipeline — run \`npm run gen:agent-engine\` if this fails`, () => {
+    expect(read(NW405_WARDS_2026_DEST)).toBe(renderNw405Wards2026());
+  });
+
+  it('the NW405 ward snapshot holds all 34 wards and closes on the municipal PR cast', () => {
+    const snap = JSON.parse(read(NW405_WARDS_2026_DEST)) as { cast: number; wards: { cast: number }[] };
+    expect(snap.wards).toHaveLength(34);
+    expect(snap.wards.reduce((s, w) => s + w.cast, 0)).toBe(snap.cast);
   });
 
   it('the 2026 snapshot covers all 18 NW local municipalities with real figures', () => {

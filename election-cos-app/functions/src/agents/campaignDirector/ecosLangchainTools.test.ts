@@ -7,7 +7,7 @@ const config = { configurable: { harnessContext: { tenantId: 'jb-marks', uid: 'u
 describe('buildEcosTools', () => {
   it('exposes the three ECOS tools by name', () => {
     const names = buildEcosTools(async () => ({})).map((t) => t.name);
-    expect(names).toEqual(['get_war_room_counters', 'get_certified_baseline', 'run_schedule1_scenario']);
+    expect(names).toEqual(['get_war_room_counters', 'get_certified_baseline', 'run_schedule1_scenario', 'get_ward_results']);
   });
 
   it('get_war_room_counters reads via the injected reader, scoped to the config tenant', async () => {

@@ -18,7 +18,9 @@ import type { Firestore } from 'firebase-admin/firestore';
 import type { HarnessContext } from './state';
 import {
   getCertifiedBaselineTool,
+  getWardResultsTool,
   getWarRoomCountersTool,
+  MAX_WARDS_PER_CALL,
   runSchedule1ScenarioTool,
   type CounterReader,
 } from './ecosMcpTools';
@@ -86,7 +88,23 @@ export function buildEcosTools(counterReader: CounterReader): StructuredToolInte
     },
   );
 
-  return [warRoom, baseline, scenario] as unknown as StructuredToolInterface[];
+  const wards = tool(
+    async (input: { municipality_code: string; ward_numbers?: number[] }): Promise<string> =>
+      getWardResultsTool(input).content[0].text,
+    {
+      name: 'get_ward_results',
+      description:
+        'Certified LGE 2026 results WARD BY WARD for NW405 (JB Marks): PR-ballot turnout, winner, winner share, change ' +
+        'since 2021 and turnout segments. Omit ward_numbers for the summary and every ward headline; name up to ' +
+        `${MAX_WARDS_PER_CALL} wards for each party's ward-ballot votes. Other councils refuse.`,
+      schema: z.object({
+        municipality_code: z.string().regex(/^NW\d{3}$/),
+        ward_numbers: z.array(z.number().int().min(1)).max(MAX_WARDS_PER_CALL).optional(),
+      }),
+    },
+  );
+
+  return [warRoom, baseline, scenario, wards] as unknown as StructuredToolInterface[];
 }
 
 /**

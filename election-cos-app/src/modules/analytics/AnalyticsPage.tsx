@@ -43,6 +43,11 @@ const SUB_VIEWS = [
     description: 'The Commission’s certified results for the North West, with the seat calculation reconciled to its own report.',
   },
   {
+    to: '/analytics/backtest',
+    label: 'Post-Election Backtest',
+    description: 'Ward by ward after 4 November 2026: turnout, winner, change since 2021, and turnout segments for fieldwork.',
+  },
+  {
     to: '/analytics/lge-2026-party',
     label: 'Party Candidates and Result',
     description: 'One party’s candidates against its result in one municipality, checked against the Commission’s list.',

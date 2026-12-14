@@ -3836,3 +3836,27 @@ are fixed, each with a test that fails when the defect is put back.
 - Gate green: 2086 app + 302 functions tests; one LangGraph copy, no
   firebase-admin in the bundle; real worker boots (health 200, agent 401). Not
   deployed; no live Anthropic call made.
+
+## Session 52 (cont.) — Post-election backtest: in the app and in the agent
+
+**What arrived.** The 14 December 2026 JB Marks backtest page (an artifact, figures computed by ESP from the IEC
+results). Its sums closed; its 2021 turnout ("about 46%") did not match the certified 44.8% PR / 45.2% ward on 113 218
+registered, and was corrected on the page.
+
+**Decision: rebuild it from the Commission's own files, not from the page.** `src/modules/lge2026/wardBacktest.ts` reads
+`nw-results.json`. Per-ward PR-ballot turnout comes from the voting-district detail (held for NW405 only); elsewhere the
+screen says it shows the ward ballot rather than substituting silently. Every ward's registered, cast, turnout and winner
+share, and all four turnout segments, reproduce the page exactly (`wardBacktest.test.ts`).
+
+- **Change since 2021** matches wards by number (`WARD_CORRESPONDENCE_CAVEAT`) and is shown only where the 2026 winner was
+  first or second in 2021, so it covers more wards than the page's like-for-like list: ANC −22.2 pts over 22 wards, DA
+  +3.3 over 11 (page: −22.8 over 8, +0.8 over 8).
+- **Left out, as on the corrected page:** age, gender and "psychographic" figures (none are published per ward), and
+  special votes (the results files do not separate them).
+- **Screen:** `/analytics/backtest` (an analytics sub-page, so the nine-item nav is unchanged), listed in
+  `functions/src/pageViews.ts`. Rendered at 390 px and 1280 px: no horizontal scroll, no console errors.
+- **Agent:** new `get_ward_results` tool. `agentWards2026.ts` snapshots the backtest plus every party's ward-ballot votes to
+  `engine/nw405-wards-2026.json` via `npm run gen:agent-engine`; `agentEngineMirror.test.ts` fails on drift. Other councils,
+  unknown wards and more than 10 wards per call fail closed.
+- Guards proved: ward-ballot turnout substituted for PR, and winner share reported as turnout (the page's original
+  defect), each fail the tests. Gate green: 2095 app + 305 functions tests; build passes.

@@ -1,0 +1,2311 @@
+{
+  "code": "NW405",
+  "name": "JB Marks",
+  "election": "LGE 2026, 4 November 2026 (IEC event EEID1887)",
+  "source": "Electoral Commission downloadable party results, via the ECOS lge2026 pipeline",
+  "turnoutBallot": "pr",
+  "municipalTurnoutPct": 53.4,
+  "registered": 131963,
+  "cast": 70531,
+  "byWinner": [
+    {
+      "winnerId": "ANC",
+      "wards": 22,
+      "turnoutPct": 50.7
+    },
+    {
+      "winnerId": "DA",
+      "wards": 12,
+      "turnoutPct": 58.2
+    }
+  ],
+  "segments": [
+    {
+      "key": "ANC-high",
+      "winnerId": "ANC",
+      "highTurnout": true,
+      "wards": [
+        1,
+        8,
+        27,
+        30,
+        31,
+        34
+      ],
+      "registered": 20936,
+      "cast": 11927,
+      "turnoutPct": 57,
+      "didNotVote": 9009
+    },
+    {
+      "key": "ANC-low",
+      "winnerId": "ANC",
+      "highTurnout": false,
+      "wards": [
+        6,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        16,
+        17,
+        18,
+        19,
+        20,
+        26,
+        29,
+        32,
+        33
+      ],
+      "registered": 62125,
+      "cast": 30152,
+      "turnoutPct": 48.5,
+      "didNotVote": 31973
+    },
+    {
+      "key": "DA-high",
+      "winnerId": "DA",
+      "highTurnout": true,
+      "wards": [
+        2,
+        3,
+        4,
+        5,
+        15,
+        21,
+        23,
+        24
+      ],
+      "registered": 30974,
+      "cast": 20264,
+      "turnoutPct": 65.4,
+      "didNotVote": 10710
+    },
+    {
+      "key": "DA-low",
+      "winnerId": "DA",
+      "highTurnout": false,
+      "wards": [
+        7,
+        22,
+        25,
+        28
+      ],
+      "registered": 17928,
+      "cast": 8188,
+      "turnoutPct": 45.7,
+      "didNotVote": 9740
+    }
+  ],
+  "meanChangeSince2021": [
+    {
+      "winnerId": "ANC",
+      "wards": 22,
+      "meanPts": -22.2
+    },
+    {
+      "winnerId": "DA",
+      "wards": 11,
+      "meanPts": 3.3
+    }
+  ],
+  "changeSince2021Caveat": "Winner's 2026 ward share minus its 2021 share, only where it was first or second in 2021. Wards are matched by IEC code across two delimitations. The 2026 boundary for a code may differ from the 2021 one, so a ward-by-ward comparison is a stated correspondence, not an identity.",
+  "wards": [
+    {
+      "wardNumber": 1,
+      "wardId": "64005001",
+      "registered": 4514,
+      "cast": 2455,
+      "turnoutPct": 54.4,
+      "winner": "ANC",
+      "winnerSharePct": 52.6,
+      "changeSince2021": -25.1,
+      "wardBallotValid": 2339,
+      "wardBallot": [
+        {
+          "id": "ANC",
+          "votes": 1230
+        },
+        {
+          "id": "DA",
+          "votes": 381
+        },
+        {
+          "id": "ACTIONSA",
+          "votes": 350
+        },
+        {
+          "id": "EFF",
+          "votes": 192
+        },
+        {
+          "id": "BAAGI",
+          "votes": 68
+        },
+        {
+          "id": "MK",
+          "votes": 35
+        },
+        {
+          "id": "ACDP",
+          "votes": 26
+        },
+        {
+          "id": "PA",
+          "votes": 20
+        },
+        {
+          "id": "VFP",
+          "votes": 19
+        },
+        {
+          "id": "SACP",
+          "votes": 7
+        },
+        {
+          "id": "AFRIKA_MAYIBUYE_MOVEMENT",
+          "votes": 5
+        },
+        {
+          "id": "BUILD_ONE_SOUTH_AFRICA",
+          "votes": 4
+        },
+        {
+          "id": "ALL_CITIZENS_PARTY",
+          "votes": 1
+        },
+        {
+          "id": "CONCERNED_POTCHEFSTROOM_RESIDENTS",
+          "votes": 1
+        }
+      ]
+    },
+    {
+      "wardNumber": 2,
+      "wardId": "64005002",
+      "registered": 4206,
+      "cast": 2584,
+      "turnoutPct": 61.4,
+      "winner": "DA",
+      "winnerSharePct": 56.6,
+      "changeSince2021": 15.9,
+      "wardBallotValid": 2560,
+      "wardBallot": [
+        {
+          "id": "DA",
+          "votes": 1450
+        },
+        {
+          "id": "VFP",
+          "votes": 684
+        },
+        {
+          "id": "ANC",
+          "votes": 318
+        },
+        {
+          "id": "EFF",
+          "votes": 43
+        },
+        {
+          "id": "ACTIONSA",
+          "votes": 32
+        },
+        {
+          "id": "ACDP",
+          "votes": 19
+        },
+        {
+          "id": "SACP",
+          "votes": 6
+        },
+        {
+          "id": "BUILD_ONE_SOUTH_AFRICA",
+          "votes": 3
+        },
+        {
+          "id": "CONCERNED_POTCHEFSTROOM_RESIDENTS",
+          "votes": 3
+        },
+        {
+          "id": "BAAGI",
+          "votes": 2
+        }
+      ]
+    },
+    {
+      "wardNumber": 3,
+      "wardId": "64005003",
+      "registered": 6172,
+      "cast": 4311,
+      "turnoutPct": 69.8,
+      "winner": "DA",
+      "winnerSharePct": 72,
+      "changeSince2021": 8.5,
+      "wardBallotValid": 4299,
+      "wardBallot": [
+        {
+          "id": "DA",
+          "votes": 3097
+        },
+        {
+          "id": "VFP",
+          "votes": 713
+        },
+        {
+          "id": "ANC",
+          "votes": 296
+        },
+        {
+          "id": "ACDP",
+          "votes": 52
+        },
+        {
+          "id": "ACTIONSA",
+          "votes": 50
+        },
+        {
+          "id": "EFF",
+          "votes": 42
+        },
+        {
+          "id": "PA",
+          "votes": 14
+        },
+        {
+          "id": "BAAGI",
+          "votes": 9
+        },
+        {
+          "id": "MK",
+          "votes": 7
+        },
+        {
+          "id": "BUILD_ONE_SOUTH_AFRICA",
+          "votes": 6
+        },
+        {
+          "id": "SACP",
+          "votes": 6
+        },
+        {
+          "id": "CONCERNED_POTCHEFSTROOM_RESIDENTS",
+          "votes": 5
+        },
+        {
+          "id": "AFRIKA_MAYIBUYE_MOVEMENT",
+          "votes": 2
+        }
+      ]
+    },
+    {
+      "wardNumber": 4,
+      "wardId": "64005004",
+      "registered": 3516,
+      "cast": 2298,
+      "turnoutPct": 65.4,
+      "winner": "DA",
+      "winnerSharePct": 51.7,
+      "changeSince2021": 6.6,
+      "wardBallotValid": 2256,
+      "wardBallot": [
+        {
+          "id": "DA",
+          "votes": 1166
+        },
+        {
+          "id": "ANC",
+          "votes": 399
+        },
+        {
+          "id": "VFP",
+          "votes": 386
+        },
+        {
+          "id": "EFF",
+          "votes": 90
+        },
+        {
+          "id": "ACTIONSA",
+          "votes": 89
+        },
+        {
+          "id": "BAAGI",
+          "votes": 83
+        },
+        {
+          "id": "ACDP",
+          "votes": 22
+        },
+        {
+          "id": "PA",
+          "votes": 9
+        },
+        {
+          "id": "SACP",
+          "votes": 4
+        },
+        {
+          "id": "AFRIKA_MAYIBUYE_MOVEMENT",
+          "votes": 3
+        },
+        {
+          "id": "MK",
+          "votes": 3
+        },
+        {
+          "id": "AFRICAN_CONGRESS_FOR_TRANSFORMATION",
+          "votes": 2
+        }
+      ]
+    },
+    {
+      "wardNumber": 5,
+      "wardId": "64005005",
+      "registered": 3592,
+      "cast": 2432,
+      "turnoutPct": 67.7,
+      "winner": "DA",
+      "winnerSharePct": 67.1,
+      "changeSince2021": 14.2,
+      "wardBallotValid": 2426,
+      "wardBallot": [
+        {
+          "id": "DA",
+          "votes": 1628
+        },
+        {
+          "id": "VFP",
+          "votes": 606
+        },
+        {
+          "id": "ANC",
+          "votes": 64
+        },
+        {
+          "id": "ACTIONSA",
+          "votes": 38
+        },
+        {
+          "id": "EFF",
+          "votes": 28
+        },
+        {
+          "id": "ACDP",
+          "votes": 25
+        },
+        {
+          "id": "SOLIDARITY_ACTION_COMMITTEE_COLLECTIVE",
+          "votes": 13
+        },
+        {
+          "id": "PA",
+          "votes": 10
+        },
+        {
+          "id": "CONCERNED_POTCHEFSTROOM_RESIDENTS",
+          "votes": 5
+        },
+        {
+          "id": "BUILD_ONE_SOUTH_AFRICA",
+          "votes": 4
+        },
+        {
+          "id": "SACP",
+          "votes": 4
+        },
+        {
+          "id": "AFRICAN_CONGRESS_FOR_TRANSFORMATION",
+          "votes": 1
+        }
+      ]
+    },
+    {
+      "wardNumber": 6,
+      "wardId": "64005006",
+      "registered": 3206,
+      "cast": 1649,
+      "turnoutPct": 51.4,
+      "winner": "ANC",
+      "winnerSharePct": 50.7,
+      "changeSince2021": -12.8,
+      "wardBallotValid": 1638,
+      "wardBallot": [
+        {
+          "id": "ANC",
+          "votes": 830
+        },
+        {
+          "id": "DA",
+          "votes": 348
+        },
+        {
+          "id": "ACTIONSA",
+          "votes": 164
+        },
+        {
+          "id": "EFF",
+          "votes": 95
+        },
+        {
+          "id": "BAAGI",
+          "votes": 91
+        },
+        {
+          "id": "VFP",
+          "votes": 59
+        },
+        {
+          "id": "ACDP",
+          "votes": 13
+        },
+        {
+          "id": "BUILD_ONE_SOUTH_AFRICA",
+          "votes": 8
+        },
+        {
+          "id": "PA",
+          "votes": 8
+        },
+        {
+          "id": "SACP",
+          "votes": 6
+        },
+        {
+          "id": "MK",
+          "votes": 5
+        },
+        {
+          "id": "ALL_CITIZENS_PARTY",
+          "votes": 4
+        },
+        {
+          "id": "CONCERNED_POTCHEFSTROOM_RESIDENTS",
+          "votes": 4
+        },
+        {
+          "id": "AFRIKA_MAYIBUYE_MOVEMENT",
+          "votes": 3
+        }
+      ]
+    },
+    {
+      "wardNumber": 7,
+      "wardId": "64005007",
+      "registered": 5272,
+      "cast": 2575,
+      "turnoutPct": 48.8,
+      "winner": "DA",
+      "winnerSharePct": 64,
+      "changeSince2021": -4.1,
+      "wardBallotValid": 2570,
+      "wardBallot": [
+        {
+          "id": "DA",
+          "votes": 1645
+        },
+        {
+          "id": "EFF",
+          "votes": 279
+        },
+        {
+          "id": "VFP",
+          "votes": 254
+        },
+        {
+          "id": "ACTIONSA",
+          "votes": 223
+        },
+        {
+          "id": "ANC",
+          "votes": 100
+        },
+        {
+          "id": "ACDP",
+          "votes": 25
+        },
+        {
+          "id": "BAAGI",
+          "votes": 11
+        },
+        {
+          "id": "BUILD_ONE_SOUTH_AFRICA",
+          "votes": 11
+        },
+        {
+          "id": "AFRIKA_MAYIBUYE_MOVEMENT",
+          "votes": 10
+        },
+        {
+          "id": "SACP",
+          "votes": 9
+        },
+        {
+          "id": "AFRICAN_CONGRESS_FOR_TRANSFORMATION",
+          "votes": 3
+        }
+      ]
+    },
+    {
+      "wardNumber": 8,
+      "wardId": "64005008",
+      "registered": 3088,
+      "cast": 1743,
+      "turnoutPct": 56.4,
+      "winner": "ANC",
+      "winnerSharePct": 57,
+      "changeSince2021": -20.9,
+      "wardBallotValid": 1711,
+      "wardBallot": [
+        {
+          "id": "ANC",
+          "votes": 975
+        },
+        {
+          "id": "DA",
+          "votes": 214
+        },
+        {
+          "id": "BAAGI",
+          "votes": 177
+        },
+        {
+          "id": "ACTIONSA",
+          "votes": 145
+        },
+        {
+          "id": "EFF",
+          "votes": 117
+        },
+        {
+          "id": "SACP",
+          "votes": 38
+        },
+        {
+          "id": "PA",
+          "votes": 18
+        },
+        {
+          "id": "VFP",
+          "votes": 16
+        },
+        {
+          "id": "ACDP",
+          "votes": 3
+        },
+        {
+          "id": "AFRIKA_MAYIBUYE_MOVEMENT",
+          "votes": 3
+        },
+        {
+          "id": "BUILD_ONE_SOUTH_AFRICA",
+          "votes": 3
+        },
+        {
+          "id": "ALL_CITIZENS_PARTY",
+          "votes": 2
+        }
+      ]
+    },
+    {
+      "wardNumber": 9,
+      "wardId": "64005009",
+      "registered": 4582,
+      "cast": 2228,
+      "turnoutPct": 48.6,
+      "winner": "ANC",
+      "winnerSharePct": 43.1,
+      "changeSince2021": -22.5,
+      "wardBallotValid": 2195,
+      "wardBallot": [
+        {
+          "id": "ANC",
+          "votes": 947
+        },
+        {
+          "id": "DA",
+          "votes": 325
+        },
+        {
+          "id": "EFF",
+          "votes": 241
+        },
+        {
+          "id": "ACTIONSA",
+          "votes": 175
+        },
+        {
+          "id": "MK",
+          "votes": 173
+        },
+        {
+          "id": "SOLIDARITY_ACTION_COMMITTEE_COLLECTIVE",
+          "votes": 122
+        },
+        {
+          "id": "BAAGI",
+          "votes": 71
+        },
+        {
+          "id": "VFP",
+          "votes": 33
+        },
+        {
+          "id": "SACP",
+          "votes": 29
+        },
+        {
+          "id": "PA",
+          "votes": 27
+        },
+        {
+          "id": "AFRICAN_CONGRESS_FOR_TRANSFORMATION",
+          "votes": 15
+        },
+        {
+          "id": "AFRIKA_MAYIBUYE_MOVEMENT",
+          "votes": 10
+        },
+        {
+          "id": "PEOPLE_S_FREEDOM_PARTY",
+          "votes": 8
+        },
+        {
+          "id": "PAN_AFRICANIST_CONGRESS_OF_AZANIA",
+          "votes": 7
+        },
+        {
+          "id": "ACDP",
+          "votes": 5
+        },
+        {
+          "id": "BUILD_ONE_SOUTH_AFRICA",
+          "votes": 5
+        },
+        {
+          "id": "ALL_CITIZENS_PARTY",
+          "votes": 2
+        }
+      ]
+    },
+    {
+      "wardNumber": 10,
+      "wardId": "64005010",
+      "registered": 4330,
+      "cast": 2005,
+      "turnoutPct": 46.3,
+      "winner": "ANC",
+      "winnerSharePct": 42.3,
+      "changeSince2021": -38.1,
+      "wardBallotValid": 2000,
+      "wardBallot": [
+        {
+          "id": "ANC",
+          "votes": 845
+        },
+        {
+          "id": "ACTIONSA",
+          "votes": 490
+        },
+        {
+          "id": "DA",
+          "votes": 297
+        },
+        {
+          "id": "BAAGI",
+          "votes": 139
+        },
+        {
+          "id": "EFF",
+          "votes": 96
+        },
+        {
+          "id": "SACP",
+          "votes": 51
+        },
+        {
+          "id": "VFP",
+          "votes": 20
+        },
+        {
+          "id": "MK",
+          "votes": 19
+        },
+        {
+          "id": "PA",
+          "votes": 17
+        },
+        {
+          "id": "AFRIKA_MAYIBUYE_MOVEMENT",
+          "votes": 9
+        },
+        {
+          "id": "AFRICAN_CONGRESS_FOR_TRANSFORMATION",
+          "votes": 8
+        },
+        {
+          "id": "BUILD_ONE_SOUTH_AFRICA",
+          "votes": 5
+        },
+        {
+          "id": "ALL_CITIZENS_PARTY",
+          "votes": 2
+        },
+        {
+          "id": "PEOPLE_S_FREEDOM_PARTY",
+          "votes": 2
+        }
+      ]
+    },
+    {
+      "wardNumber": 11,
+      "wardId": "64005011",
+      "registered": 2269,
+      "cast": 1169,
+      "turnoutPct": 51.5,
+      "winner": "ANC",
+      "winnerSharePct": 50.3,
+      "changeSince2021": -28,
+      "wardBallotValid": 1167,
+      "wardBallot": [
+        {
+          "id": "ANC",
+          "votes": 587
+        },
+        {
+          "id": "DA",
+          "votes": 252
+        },
+        {
+          "id": "EFF",
+          "votes": 123
+        },
+        {
+          "id": "ACTIONSA",
+          "votes": 92
+        },
+        {
+          "id": "BAAGI",
+          "votes": 38
+        },
+        {
+          "id": "VFP",
+          "votes": 28
+        },
+        {
+          "id": "PA",
+          "votes": 17
+        },
+        {
+          "id": "SACP",
+          "votes": 13
+        },
+        {
+          "id": "ACDP",
+          "votes": 8
+        },
+        {
+          "id": "CONCERNED_POTCHEFSTROOM_RESIDENTS",
+          "votes": 3
+        },
+        {
+          "id": "AFRICAN_CONGRESS_FOR_TRANSFORMATION",
+          "votes": 2
+        },
+        {
+          "id": "PEOPLE_S_FREEDOM_PARTY",
+          "votes": 2
+        },
+        {
+          "id": "AFRIKA_MAYIBUYE_MOVEMENT",
+          "votes": 1
+        },
+        {
+          "id": "ALL_CITIZENS_PARTY",
+          "votes": 1
+        }
+      ]
+    },
+    {
+      "wardNumber": 12,
+      "wardId": "64005012",
+      "registered": 3194,
+      "cast": 1596,
+      "turnoutPct": 50,
+      "winner": "ANC",
+      "winnerSharePct": 56.3,
+      "changeSince2021": -25.1,
+      "wardBallotValid": 1564,
+      "wardBallot": [
+        {
+          "id": "ANC",
+          "votes": 880
+        },
+        {
+          "id": "ACTIONSA",
+          "votes": 286
+        },
+        {
+          "id": "DA",
+          "votes": 161
+        },
+        {
+          "id": "EFF",
+          "votes": 90
+        },
+        {
+          "id": "BAAGI",
+          "votes": 70
+        },
+        {
+          "id": "SACP",
+          "votes": 29
+        },
+        {
+          "id": "VFP",
+          "votes": 15
+        },
+        {
+          "id": "CONCERNED_POTCHEFSTROOM_RESIDENTS",
+          "votes": 14
+        },
+        {
+          "id": "MK",
+          "votes": 6
+        },
+        {
+          "id": "ACDP",
+          "votes": 5
+        },
+        {
+          "id": "AFRICAN_CONGRESS_FOR_TRANSFORMATION",
+          "votes": 4
+        },
+        {
+          "id": "AFRIKA_MAYIBUYE_MOVEMENT",
+          "votes": 2
+        },
+        {
+          "id": "BUILD_ONE_SOUTH_AFRICA",
+          "votes": 2
+        }
+      ]
+    },
+    {
+      "wardNumber": 13,
+      "wardId": "64005013",
+      "registered": 5965,
+      "cast": 2917,
+      "turnoutPct": 48.9,
+      "winner": "ANC",
+      "winnerSharePct": 40,
+      "changeSince2021": -19.4,
+      "wardBallotValid": 2874,
+      "wardBallot": [
+        {
+          "id": "ANC",
+          "votes": 1151
+        },
+        {
+          "id": "DA",
+          "votes": 563
+        },
+        {
+          "id": "ACTIONSA",
+          "votes": 306
+        },
+        {
+          "id": "CONCERNED_POTCHEFSTROOM_RESIDENTS",
+          "votes": 235
+        },
+        {
+          "id": "EFF",
+          "votes": 184
+        },
+        {
+          "id": "PA",
+          "votes": 148
+        },
+        {
+          "id": "VFP",
+          "votes": 106
+        },
+        {
+          "id": "BAAGI",
+          "votes": 56
+        },
+        {
+          "id": "MK",
+          "votes": 32
+        },
+        {
+          "id": "SACP",
+          "votes": 26
+        },
+        {
+          "id": "AFRICAN_CONGRESS_FOR_TRANSFORMATION",
+          "votes": 22
+        },
+        {
+          "id": "ALL_CITIZENS_PARTY",
+          "votes": 12
+        },
+        {
+          "id": "ACDP",
+          "votes": 11
+        },
+        {
+          "id": "AFRIKA_MAYIBUYE_MOVEMENT",
+          "votes": 8
+        },
+        {
+          "id": "DEFENDERS_OF_THE_PEOPLE",
+          "votes": 5
+        },
+        {
+          "id": "SOLIDARITY_ACTION_COMMITTEE_COLLECTIVE",
+          "votes": 5
+        },
+        {
+          "id": "BUILD_ONE_SOUTH_AFRICA",
+          "votes": 4
+        }
+      ]
+    },
+    {
+      "wardNumber": 14,
+      "wardId": "64005014",
+      "registered": 3453,
+      "cast": 1820,
+      "turnoutPct": 52.7,
+      "winner": "ANC",
+      "winnerSharePct": 53.2,
+      "changeSince2021": -27.1,
+      "wardBallotValid": 1819,
+      "wardBallot": [
+        {
+          "id": "ANC",
+          "votes": 967
+        },
+        {
+          "id": "ACTIONSA",
+          "votes": 248
+        },
+        {
+          "id": "DA",
+          "votes": 216
+        },
+        {
+          "id": "BAAGI",
+          "votes": 189
+        },
+        {
+          "id": "EFF",
+          "votes": 106
+        },
+        {
+          "id": "VFP",
+          "votes": 28
+        },
+        {
+          "id": "ACDP",
+          "votes": 18
+        },
+        {
+          "id": "AFRICAN_CONGRESS_FOR_TRANSFORMATION",
+          "votes": 11
+        },
+        {
+          "id": "SACP",
+          "votes": 11
+        },
+        {
+          "id": "ALL_CITIZENS_PARTY",
+          "votes": 9
+        },
+        {
+          "id": "PA",
+          "votes": 7
+        },
+        {
+          "id": "AFRIKA_MAYIBUYE_MOVEMENT",
+          "votes": 4
+        },
+        {
+          "id": "PEOPLE_S_FREEDOM_PARTY",
+          "votes": 4
+        },
+        {
+          "id": "BUILD_ONE_SOUTH_AFRICA",
+          "votes": 1
+        }
+      ]
+    },
+    {
+      "wardNumber": 15,
+      "wardId": "64005015",
+      "registered": 3516,
+      "cast": 2073,
+      "turnoutPct": 59,
+      "winner": "DA",
+      "winnerSharePct": 66.7,
+      "changeSince2021": 8.1,
+      "wardBallotValid": 2066,
+      "wardBallot": [
+        {
+          "id": "DA",
+          "votes": 1378
+        },
+        {
+          "id": "VFP",
+          "votes": 430
+        },
+        {
+          "id": "ANC",
+          "votes": 85
+        },
+        {
+          "id": "ACTIONSA",
+          "votes": 79
+        },
+        {
+          "id": "EFF",
+          "votes": 61
+        },
+        {
+          "id": "PA",
+          "votes": 13
+        },
+        {
+          "id": "BAAGI",
+          "votes": 8
+        },
+        {
+          "id": "AFRIKA_MAYIBUYE_MOVEMENT",
+          "votes": 5
+        },
+        {
+          "id": "SACP",
+          "votes": 4
+        },
+        {
+          "id": "BUILD_ONE_SOUTH_AFRICA",
+          "votes": 2
+        },
+        {
+          "id": "AFRICAN_CONGRESS_FOR_TRANSFORMATION",
+          "votes": 1
+        }
+      ]
+    },
+    {
+      "wardNumber": 16,
+      "wardId": "64005016",
+      "registered": 2445,
+      "cast": 1256,
+      "turnoutPct": 51.4,
+      "winner": "ANC",
+      "winnerSharePct": 62.2,
+      "changeSince2021": -20.5,
+      "wardBallotValid": 1233,
+      "wardBallot": [
+        {
+          "id": "ANC",
+          "votes": 767
+        },
+        {
+          "id": "DA",
+          "votes": 123
+        },
+        {
+          "id": "EFF",
+          "votes": 109
+        },
+        {
+          "id": "ACTIONSA",
+          "votes": 85
+        },
+        {
+          "id": "BAAGI",
+          "votes": 52
+        },
+        {
+          "id": "MK",
+          "votes": 46
+        },
+        {
+          "id": "SACP",
+          "votes": 20
+        },
+        {
+          "id": "AFRICAN_CONGRESS_FOR_TRANSFORMATION",
+          "votes": 9
+        },
+        {
+          "id": "PA",
+          "votes": 7
+        },
+        {
+          "id": "AFRIKA_MAYIBUYE_MOVEMENT",
+          "votes": 6
+        },
+        {
+          "id": "VFP",
+          "votes": 6
+        },
+        {
+          "id": "BUILD_ONE_SOUTH_AFRICA",
+          "votes": 2
+        },
+        {
+          "id": "ALL_CITIZENS_PARTY",
+          "votes": 1
+        }
+      ]
+    },
+    {
+      "wardNumber": 17,
+      "wardId": "64005017",
+      "registered": 3082,
+      "cast": 1514,
+      "turnoutPct": 49.1,
+      "winner": "ANC",
+      "winnerSharePct": 59.3,
+      "changeSince2021": -15.4,
+      "wardBallotValid": 1495,
+      "wardBallot": [
+        {
+          "id": "ANC",
+          "votes": 887
+        },
+        {
+          "id": "DA",
+          "votes": 171
+        },
+        {
+          "id": "ACTIONSA",
+          "votes": 164
+        },
+        {
+          "id": "EFF",
+          "votes": 161
+        },
+        {
+          "id": "AFRICAN_CONGRESS_FOR_TRANSFORMATION",
+          "votes": 35
+        },
+        {
+          "id": "BAAGI",
+          "votes": 35
+        },
+        {
+          "id": "SACP",
+          "votes": 15
+        },
+        {
+          "id": "VFP",
+          "votes": 12
+        },
+        {
+          "id": "PA",
+          "votes": 10
+        },
+        {
+          "id": "BUILD_ONE_SOUTH_AFRICA",
+          "votes": 3
+        },
+        {
+          "id": "AFRIKA_MAYIBUYE_MOVEMENT",
+          "votes": 1
+        },
+        {
+          "id": "PEOPLE_S_FREEDOM_PARTY",
+          "votes": 1
+        }
+      ]
+    },
+    {
+      "wardNumber": 18,
+      "wardId": "64005018",
+      "registered": 4296,
+      "cast": 1832,
+      "turnoutPct": 42.6,
+      "winner": "ANC",
+      "winnerSharePct": 54.7,
+      "changeSince2021": -24.9,
+      "wardBallotValid": 1749,
+      "wardBallot": [
+        {
+          "id": "ANC",
+          "votes": 957
+        },
+        {
+          "id": "ACTIONSA",
+          "votes": 262
+        },
+        {
+          "id": "DA",
+          "votes": 223
+        },
+        {
+          "id": "EFF",
+          "votes": 118
+        },
+        {
+          "id": "BAAGI",
+          "votes": 81
+        },
+        {
+          "id": "MK",
+          "votes": 25
+        },
+        {
+          "id": "ACDP",
+          "votes": 23
+        },
+        {
+          "id": "SOLIDARITY_ACTION_COMMITTEE_COLLECTIVE",
+          "votes": 18
+        },
+        {
+          "id": "SACP",
+          "votes": 18
+        },
+        {
+          "id": "VFP",
+          "votes": 14
+        },
+        {
+          "id": "AFRIKA_MAYIBUYE_MOVEMENT",
+          "votes": 5
+        },
+        {
+          "id": "BUILD_ONE_SOUTH_AFRICA",
+          "votes": 4
+        },
+        {
+          "id": "PEOPLE_S_FREEDOM_PARTY",
+          "votes": 1
+        }
+      ]
+    },
+    {
+      "wardNumber": 19,
+      "wardId": "64005019",
+      "registered": 5858,
+      "cast": 2621,
+      "turnoutPct": 44.7,
+      "winner": "ANC",
+      "winnerSharePct": 55.8,
+      "changeSince2021": -27.5,
+      "wardBallotValid": 2548,
+      "wardBallot": [
+        {
+          "id": "ANC",
+          "votes": 1421
+        },
+        {
+          "id": "DA",
+          "votes": 286
+        },
+        {
+          "id": "ACTIONSA",
+          "votes": 237
+        },
+        {
+          "id": "EFF",
+          "votes": 161
+        },
+        {
+          "id": "BAAGI",
+          "votes": 149
+        },
+        {
+          "id": "SACP",
+          "votes": 107
+        },
+        {
+          "id": "MK",
+          "votes": 67
+        },
+        {
+          "id": "PA",
+          "votes": 34
+        },
+        {
+          "id": "VFP",
+          "votes": 25
+        },
+        {
+          "id": "ACDP",
+          "votes": 23
+        },
+        {
+          "id": "AFRICAN_CONGRESS_FOR_TRANSFORMATION",
+          "votes": 18
+        },
+        {
+          "id": "AFRIKA_MAYIBUYE_MOVEMENT",
+          "votes": 17
+        },
+        {
+          "id": "BUILD_ONE_SOUTH_AFRICA",
+          "votes": 3
+        }
+      ]
+    },
+    {
+      "wardNumber": 20,
+      "wardId": "64005020",
+      "registered": 4294,
+      "cast": 2127,
+      "turnoutPct": 49.5,
+      "winner": "ANC",
+      "winnerSharePct": 37.3,
+      "changeSince2021": -33.9,
+      "wardBallotValid": 2053,
+      "wardBallot": [
+        {
+          "id": "ANC",
+          "votes": 765
+        },
+        {
+          "id": "DA",
+          "votes": 446
+        },
+        {
+          "id": "ACTIONSA",
+          "votes": 371
+        },
+        {
+          "id": "EFF",
+          "votes": 257
+        },
+        {
+          "id": "MK",
+          "votes": 74
+        },
+        {
+          "id": "SACP",
+          "votes": 52
+        },
+        {
+          "id": "PA",
+          "votes": 36
+        },
+        {
+          "id": "BAAGI",
+          "votes": 16
+        },
+        {
+          "id": "ACDP",
+          "votes": 11
+        },
+        {
+          "id": "ALL_CITIZENS_PARTY",
+          "votes": 7
+        },
+        {
+          "id": "VFP",
+          "votes": 6
+        },
+        {
+          "id": "AFRIKA_MAYIBUYE_MOVEMENT",
+          "votes": 5
+        },
+        {
+          "id": "SOLIDARITY_ACTION_COMMITTEE_COLLECTIVE",
+          "votes": 5
+        },
+        {
+          "id": "BUILD_ONE_SOUTH_AFRICA",
+          "votes": 2
+        }
+      ]
+    },
+    {
+      "wardNumber": 21,
+      "wardId": "64005021",
+      "registered": 2890,
+      "cast": 1724,
+      "turnoutPct": 59.7,
+      "winner": "DA",
+      "winnerSharePct": 31.6,
+      "changeSince2021": null,
+      "wardBallotValid": 1707,
+      "wardBallot": [
+        {
+          "id": "DA",
+          "votes": 539
+        },
+        {
+          "id": "PA",
+          "votes": 366
+        },
+        {
+          "id": "ANC",
+          "votes": 360
+        },
+        {
+          "id": "CONCERNED_POTCHEFSTROOM_RESIDENTS",
+          "votes": 174
+        },
+        {
+          "id": "ACTIONSA",
+          "votes": 121
+        },
+        {
+          "id": "VFP",
+          "votes": 73
+        },
+        {
+          "id": "BAAGI",
+          "votes": 25
+        },
+        {
+          "id": "EFF",
+          "votes": 19
+        },
+        {
+          "id": "ALL_CITIZENS_PARTY",
+          "votes": 13
+        },
+        {
+          "id": "SACP",
+          "votes": 6
+        },
+        {
+          "id": "AFRICAN_CONGRESS_FOR_TRANSFORMATION",
+          "votes": 5
+        },
+        {
+          "id": "BUILD_ONE_SOUTH_AFRICA",
+          "votes": 3
+        },
+        {
+          "id": "MK",
+          "votes": 2
+        },
+        {
+          "id": "AFRIKA_MAYIBUYE_MOVEMENT",
+          "votes": 1
+        }
+      ]
+    },
+    {
+      "wardNumber": 22,
+      "wardId": "64005022",
+      "registered": 4641,
+      "cast": 1814,
+      "turnoutPct": 39.1,
+      "winner": "DA",
+      "winnerSharePct": 47,
+      "changeSince2021": -22,
+      "wardBallotValid": 1775,
+      "wardBallot": [
+        {
+          "id": "DA",
+          "votes": 835
+        },
+        {
+          "id": "EFF",
+          "votes": 330
+        },
+        {
+          "id": "ACTIONSA",
+          "votes": 247
+        },
+        {
+          "id": "VFP",
+          "votes": 196
+        },
+        {
+          "id": "ANC",
+          "votes": 81
+        },
+        {
+          "id": "ACDP",
+          "votes": 38
+        },
+        {
+          "id": "AFRICAN_CONGRESS_FOR_TRANSFORMATION",
+          "votes": 12
+        },
+        {
+          "id": "BUILD_ONE_SOUTH_AFRICA",
+          "votes": 12
+        },
+        {
+          "id": "SACP",
+          "votes": 11
+        },
+        {
+          "id": "BAAGI",
+          "votes": 8
+        },
+        {
+          "id": "AFRIKA_MAYIBUYE_MOVEMENT",
+          "votes": 5
+        }
+      ]
+    },
+    {
+      "wardNumber": 23,
+      "wardId": "64005023",
+      "registered": 4677,
+      "cast": 3315,
+      "turnoutPct": 70.9,
+      "winner": "DA",
+      "winnerSharePct": 75.3,
+      "changeSince2021": 8.9,
+      "wardBallotValid": 3299,
+      "wardBallot": [
+        {
+          "id": "DA",
+          "votes": 2484
+        },
+        {
+          "id": "VFP",
+          "votes": 605
+        },
+        {
+          "id": "EFF",
+          "votes": 62
+        },
+        {
+          "id": "ACTIONSA",
+          "votes": 58
+        },
+        {
+          "id": "ACDP",
+          "votes": 39
+        },
+        {
+          "id": "ANC",
+          "votes": 32
+        },
+        {
+          "id": "BAAGI",
+          "votes": 10
+        },
+        {
+          "id": "SACP",
+          "votes": 6
+        },
+        {
+          "id": "BUILD_ONE_SOUTH_AFRICA",
+          "votes": 2
+        },
+        {
+          "id": "AFRICAN_CONGRESS_FOR_TRANSFORMATION",
+          "votes": 1
+        }
+      ]
+    },
+    {
+      "wardNumber": 24,
+      "wardId": "64005024",
+      "registered": 2405,
+      "cast": 1527,
+      "turnoutPct": 63.5,
+      "winner": "DA",
+      "winnerSharePct": 76.9,
+      "changeSince2021": 4.8,
+      "wardBallotValid": 1514,
+      "wardBallot": [
+        {
+          "id": "DA",
+          "votes": 1165
+        },
+        {
+          "id": "VFP",
+          "votes": 261
+        },
+        {
+          "id": "ANC",
+          "votes": 37
+        },
+        {
+          "id": "ACTIONSA",
+          "votes": 22
+        },
+        {
+          "id": "EFF",
+          "votes": 14
+        },
+        {
+          "id": "ACDP",
+          "votes": 9
+        },
+        {
+          "id": "BAAGI",
+          "votes": 2
+        },
+        {
+          "id": "SACP",
+          "votes": 2
+        },
+        {
+          "id": "AFRICAN_CONGRESS_FOR_TRANSFORMATION",
+          "votes": 1
+        },
+        {
+          "id": "BUILD_ONE_SOUTH_AFRICA",
+          "votes": 1
+        }
+      ]
+    },
+    {
+      "wardNumber": 25,
+      "wardId": "64005025",
+      "registered": 4440,
+      "cast": 2090,
+      "turnoutPct": 47.1,
+      "winner": "DA",
+      "winnerSharePct": 50.7,
+      "changeSince2021": -11.4,
+      "wardBallotValid": 2069,
+      "wardBallot": [
+        {
+          "id": "DA",
+          "votes": 1050
+        },
+        {
+          "id": "VFP",
+          "votes": 389
+        },
+        {
+          "id": "EFF",
+          "votes": 282
+        },
+        {
+          "id": "ACTIONSA",
+          "votes": 184
+        },
+        {
+          "id": "ANC",
+          "votes": 139
+        },
+        {
+          "id": "SACP",
+          "votes": 12
+        },
+        {
+          "id": "AFRIKA_MAYIBUYE_MOVEMENT",
+          "votes": 5
+        },
+        {
+          "id": "BUILD_ONE_SOUTH_AFRICA",
+          "votes": 5
+        },
+        {
+          "id": "BAAGI",
+          "votes": 3
+        }
+      ]
+    },
+    {
+      "wardNumber": 26,
+      "wardId": "64005026",
+      "registered": 4370,
+      "cast": 2255,
+      "turnoutPct": 51.6,
+      "winner": "ANC",
+      "winnerSharePct": 53.2,
+      "changeSince2021": -22.6,
+      "wardBallotValid": 1981,
+      "wardBallot": [
+        {
+          "id": "ANC",
+          "votes": 1054
+        },
+        {
+          "id": "ACTIONSA",
+          "votes": 296
+        },
+        {
+          "id": "DA",
+          "votes": 243
+        },
+        {
+          "id": "EFF",
+          "votes": 198
+        },
+        {
+          "id": "BAAGI",
+          "votes": 63
+        },
+        {
+          "id": "MK",
+          "votes": 44
+        },
+        {
+          "id": "SACP",
+          "votes": 27
+        },
+        {
+          "id": "SOLIDARITY_ACTION_COMMITTEE_COLLECTIVE",
+          "votes": 20
+        },
+        {
+          "id": "AFRICAN_CONGRESS_FOR_TRANSFORMATION",
+          "votes": 13
+        },
+        {
+          "id": "PA",
+          "votes": 9
+        },
+        {
+          "id": "VFP",
+          "votes": 7
+        },
+        {
+          "id": "ALL_CITIZENS_PARTY",
+          "votes": 4
+        },
+        {
+          "id": "AFRIKA_MAYIBUYE_MOVEMENT",
+          "votes": 2
+        },
+        {
+          "id": "BUILD_ONE_SOUTH_AFRICA",
+          "votes": 1
+        }
+      ]
+    },
+    {
+      "wardNumber": 27,
+      "wardId": "64005027",
+      "registered": 2048,
+      "cast": 1345,
+      "turnoutPct": 65.7,
+      "winner": "ANC",
+      "winnerSharePct": 45.7,
+      "changeSince2021": -17.5,
+      "wardBallotValid": 1238,
+      "wardBallot": [
+        {
+          "id": "ANC",
+          "votes": 566
+        },
+        {
+          "id": "ACTIONSA",
+          "votes": 303
+        },
+        {
+          "id": "DA",
+          "votes": 124
+        },
+        {
+          "id": "EFF",
+          "votes": 73
+        },
+        {
+          "id": "VFP",
+          "votes": 59
+        },
+        {
+          "id": "BAAGI",
+          "votes": 42
+        },
+        {
+          "id": "UNITED_AFRICANS_TRANSFORMATION",
+          "votes": 25
+        },
+        {
+          "id": "MK",
+          "votes": 17
+        },
+        {
+          "id": "SOLIDARITY_ACTION_COMMITTEE_COLLECTIVE",
+          "votes": 12
+        },
+        {
+          "id": "AFRICAN_CONGRESS_FOR_TRANSFORMATION",
+          "votes": 11
+        },
+        {
+          "id": "ACDP",
+          "votes": 2
+        },
+        {
+          "id": "SACP",
+          "votes": 2
+        },
+        {
+          "id": "ALL_CITIZENS_PARTY",
+          "votes": 1
+        },
+        {
+          "id": "BUILD_ONE_SOUTH_AFRICA",
+          "votes": 1
+        }
+      ]
+    },
+    {
+      "wardNumber": 28,
+      "wardId": "64005028",
+      "registered": 3575,
+      "cast": 1709,
+      "turnoutPct": 47.8,
+      "winner": "DA",
+      "winnerSharePct": 34.8,
+      "changeSince2021": 7,
+      "wardBallotValid": 1686,
+      "wardBallot": [
+        {
+          "id": "DA",
+          "votes": 587
+        },
+        {
+          "id": "ANC",
+          "votes": 477
+        },
+        {
+          "id": "VFP",
+          "votes": 223
+        },
+        {
+          "id": "EFF",
+          "votes": 218
+        },
+        {
+          "id": "ACTIONSA",
+          "votes": 102
+        },
+        {
+          "id": "ACDP",
+          "votes": 19
+        },
+        {
+          "id": "MK",
+          "votes": 18
+        },
+        {
+          "id": "SACP",
+          "votes": 13
+        },
+        {
+          "id": "AFRICAN_CONGRESS_FOR_TRANSFORMATION",
+          "votes": 12
+        },
+        {
+          "id": "BAAGI",
+          "votes": 5
+        },
+        {
+          "id": "BUILD_ONE_SOUTH_AFRICA",
+          "votes": 5
+        },
+        {
+          "id": "AFRIKA_MAYIBUYE_MOVEMENT",
+          "votes": 3
+        },
+        {
+          "id": "PA",
+          "votes": 3
+        },
+        {
+          "id": "DEFENDERS_OF_THE_PEOPLE",
+          "votes": 1
+        }
+      ]
+    },
+    {
+      "wardNumber": 29,
+      "wardId": "64005029",
+      "registered": 3424,
+      "cast": 1596,
+      "turnoutPct": 46.6,
+      "winner": "ANC",
+      "winnerSharePct": 51.8,
+      "changeSince2021": -32,
+      "wardBallotValid": 1557,
+      "wardBallot": [
+        {
+          "id": "ANC",
+          "votes": 807
+        },
+        {
+          "id": "BAAGI",
+          "votes": 432
+        },
+        {
+          "id": "EFF",
+          "votes": 117
+        },
+        {
+          "id": "DA",
+          "votes": 71
+        },
+        {
+          "id": "VFP",
+          "votes": 37
+        },
+        {
+          "id": "SACP",
+          "votes": 32
+        },
+        {
+          "id": "DEFENDERS_OF_THE_PEOPLE",
+          "votes": 21
+        },
+        {
+          "id": "ACTIONSA",
+          "votes": 19
+        },
+        {
+          "id": "MK",
+          "votes": 12
+        },
+        {
+          "id": "BUILD_ONE_SOUTH_AFRICA",
+          "votes": 4
+        },
+        {
+          "id": "AFRIKA_MAYIBUYE_MOVEMENT",
+          "votes": 3
+        },
+        {
+          "id": "ACDP",
+          "votes": 2
+        }
+      ]
+    },
+    {
+      "wardNumber": 30,
+      "wardId": "64005030",
+      "registered": 3412,
+      "cast": 1825,
+      "turnoutPct": 53.5,
+      "winner": "ANC",
+      "winnerSharePct": 44,
+      "changeSince2021": -33.1,
+      "wardBallotValid": 1797,
+      "wardBallot": [
+        {
+          "id": "ANC",
+          "votes": 790
+        },
+        {
+          "id": "BAAGI",
+          "votes": 563
+        },
+        {
+          "id": "VFP",
+          "votes": 120
+        },
+        {
+          "id": "DA",
+          "votes": 113
+        },
+        {
+          "id": "EFF",
+          "votes": 62
+        },
+        {
+          "id": "MK",
+          "votes": 48
+        },
+        {
+          "id": "SACP",
+          "votes": 39
+        },
+        {
+          "id": "ACTIONSA",
+          "votes": 24
+        },
+        {
+          "id": "DEFENDERS_OF_THE_PEOPLE",
+          "votes": 18
+        },
+        {
+          "id": "PA",
+          "votes": 8
+        },
+        {
+          "id": "AFRICAN_CONGRESS_FOR_TRANSFORMATION",
+          "votes": 5
+        },
+        {
+          "id": "BUILD_ONE_SOUTH_AFRICA",
+          "votes": 3
+        },
+        {
+          "id": "ACDP",
+          "votes": 2
+        },
+        {
+          "id": "AFRIKA_MAYIBUYE_MOVEMENT",
+          "votes": 2
+        }
+      ]
+    },
+    {
+      "wardNumber": 31,
+      "wardId": "64005031",
+      "registered": 4177,
+      "cast": 2526,
+      "turnoutPct": 60.5,
+      "winner": "ANC",
+      "winnerSharePct": 32.2,
+      "changeSince2021": -47.6,
+      "wardBallotValid": 2468,
+      "wardBallot": [
+        {
+          "id": "ANC",
+          "votes": 794
+        },
+        {
+          "id": "EFF",
+          "votes": 646
+        },
+        {
+          "id": "VFP",
+          "votes": 596
+        },
+        {
+          "id": "DA",
+          "votes": 178
+        },
+        {
+          "id": "BAAGI",
+          "votes": 86
+        },
+        {
+          "id": "MK",
+          "votes": 62
+        },
+        {
+          "id": "PA",
+          "votes": 35
+        },
+        {
+          "id": "ACTIONSA",
+          "votes": 26
+        },
+        {
+          "id": "SACP",
+          "votes": 21
+        },
+        {
+          "id": "DEFENDERS_OF_THE_PEOPLE",
+          "votes": 10
+        },
+        {
+          "id": "BUILD_ONE_SOUTH_AFRICA",
+          "votes": 8
+        },
+        {
+          "id": "ACDP",
+          "votes": 3
+        },
+        {
+          "id": "AFRIKA_MAYIBUYE_MOVEMENT",
+          "votes": 2
+        },
+        {
+          "id": "AFRICAN_CONGRESS_FOR_TRANSFORMATION",
+          "votes": 1
+        }
+      ]
+    },
+    {
+      "wardNumber": 32,
+      "wardId": "64005032",
+      "registered": 3283,
+      "cast": 1551,
+      "turnoutPct": 47.2,
+      "winner": "ANC",
+      "winnerSharePct": 69.9,
+      "changeSince2021": 21,
+      "wardBallotValid": 1518,
+      "wardBallot": [
+        {
+          "id": "ANC",
+          "votes": 1061
+        },
+        {
+          "id": "EFF",
+          "votes": 193
+        },
+        {
+          "id": "DA",
+          "votes": 88
+        },
+        {
+          "id": "SACP",
+          "votes": 72
+        },
+        {
+          "id": "ACTIONSA",
+          "votes": 26
+        },
+        {
+          "id": "BAAGI",
+          "votes": 19
+        },
+        {
+          "id": "BUILD_ONE_SOUTH_AFRICA",
+          "votes": 16
+        },
+        {
+          "id": "MK",
+          "votes": 13
+        },
+        {
+          "id": "VFP",
+          "votes": 12
+        },
+        {
+          "id": "AFRIKA_MAYIBUYE_MOVEMENT",
+          "votes": 11
+        },
+        {
+          "id": "AFRICAN_CONGRESS_FOR_TRANSFORMATION",
+          "votes": 6
+        },
+        {
+          "id": "DEFENDERS_OF_THE_PEOPLE",
+          "votes": 1
+        }
+      ]
+    },
+    {
+      "wardNumber": 33,
+      "wardId": "64005033",
+      "registered": 4074,
+      "cast": 2016,
+      "turnoutPct": 49.5,
+      "winner": "ANC",
+      "winnerSharePct": 60,
+      "changeSince2021": -16.1,
+      "wardBallotValid": 2017,
+      "wardBallot": [
+        {
+          "id": "ANC",
+          "votes": 1211
+        },
+        {
+          "id": "BAAGI",
+          "votes": 380
+        },
+        {
+          "id": "EFF",
+          "votes": 166
+        },
+        {
+          "id": "DA",
+          "votes": 65
+        },
+        {
+          "id": "VFP",
+          "votes": 47
+        },
+        {
+          "id": "ACTIONSA",
+          "votes": 40
+        },
+        {
+          "id": "MK",
+          "votes": 35
+        },
+        {
+          "id": "DEFENDERS_OF_THE_PEOPLE",
+          "votes": 19
+        },
+        {
+          "id": "BUILD_ONE_SOUTH_AFRICA",
+          "votes": 17
+        },
+        {
+          "id": "AFRICAN_CONGRESS_FOR_TRANSFORMATION",
+          "votes": 12
+        },
+        {
+          "id": "PA",
+          "votes": 9
+        },
+        {
+          "id": "SACP",
+          "votes": 8
+        },
+        {
+          "id": "ACDP",
+          "votes": 6
+        },
+        {
+          "id": "AFRIKA_MAYIBUYE_MOVEMENT",
+          "votes": 2
+        }
+      ]
+    },
+    {
+      "wardNumber": 34,
+      "wardId": "64005034",
+      "registered": 3697,
+      "cast": 2033,
+      "turnoutPct": 55,
+      "winner": "ANC",
+      "winnerSharePct": 63.1,
+      "changeSince2021": 0.6,
+      "wardBallotValid": 1968,
+      "wardBallot": [
+        {
+          "id": "ANC",
+          "votes": 1241
+        },
+        {
+          "id": "VFP",
+          "votes": 280
+        },
+        {
+          "id": "DA",
+          "votes": 160
+        },
+        {
+          "id": "BAAGI",
+          "votes": 112
+        },
+        {
+          "id": "EFF",
+          "votes": 86
+        },
+        {
+          "id": "AFRICAN_CONGRESS_FOR_TRANSFORMATION",
+          "votes": 30
+        },
+        {
+          "id": "ACTIONSA",
+          "votes": 21
+        },
+        {
+          "id": "DEFENDERS_OF_THE_PEOPLE",
+          "votes": 13
+        },
+        {
+          "id": "SACP",
+          "votes": 10
+        },
+        {
+          "id": "MK",
+          "votes": 8
+        },
+        {
+          "id": "ACDP",
+          "votes": 4
+        },
+        {
+          "id": "AFRIKA_MAYIBUYE_MOVEMENT",
+          "votes": 2
+        },
+        {
+          "id": "BUILD_ONE_SOUTH_AFRICA",
+          "votes": 1
+        }
+      ]
+    }
+  ]
+}

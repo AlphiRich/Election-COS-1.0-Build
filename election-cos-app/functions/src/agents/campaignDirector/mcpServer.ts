@@ -19,6 +19,8 @@ import {
   getCertifiedBaselineTool,
   getWarRoomCountersTool,
   runSchedule1ScenarioTool,
+  getWardResultsTool,
+  MAX_WARDS_PER_CALL,
   type CounterReader,
 } from './ecosMcpTools';
 
@@ -36,6 +38,19 @@ export function createEcosMcpServer(ctx: HarnessContext, counterReader: CounterR
       },
     },
     async (args) => getCertifiedBaselineTool(args),
+  );
+
+  server.registerTool(
+    'get_ward_results',
+    {
+      title: 'Get Certified 2026 Ward Results',
+      description: 'NW405 (JB Marks) 2026 ward by ward: turnout, winner, share, change since 2021. Other councils refuse.',
+      inputSchema: {
+        municipality_code: z.string().regex(/^NW\d{3}$/, 'Must be a North West code, e.g. NW405'),
+        ward_numbers: z.array(z.number().int().min(1)).max(MAX_WARDS_PER_CALL).optional(),
+      },
+    },
+    async (args) => getWardResultsTool(args),
   );
 
   server.registerTool(

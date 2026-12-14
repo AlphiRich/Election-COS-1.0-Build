@@ -34,6 +34,7 @@ import { AnalystPage } from '@/modules/analyst/AnalystPage';
 import { DrillDownPage } from '@/modules/drilldown/DrillDownPage';
 import { HubPage } from '@/modules/hub/HubPage';
 import { Lge2026ResultsPage } from '@/modules/lge2026/Lge2026ResultsPage';
+import { BacktestPage } from '@/modules/lge2026/BacktestPage';
 import { PartyProfilePage } from '@/modules/lge2026/PartyProfilePage';
 import { VoterIntelligencePage } from '@/modules/lge2026/VoterIntelligencePage';
 import { SettingsPage } from '@/modules/settings/SettingsPage';
@@ -85,6 +86,7 @@ export const router = createBrowserRouter([
           { path: 'drill-down', element: <DrillDownPage /> },
           { path: 'hub', element: <HubPage /> },
           { path: 'lge-2026-results', element: <Lge2026ResultsPage /> },
+          { path: 'backtest', element: <BacktestPage /> },
           { path: 'lge-2026-party', element: <PartyProfilePage /> },
           { path: 'voter-intelligence', element: <VoterIntelligencePage /> },
           { path: 'polls', element: <PollsPage /> },

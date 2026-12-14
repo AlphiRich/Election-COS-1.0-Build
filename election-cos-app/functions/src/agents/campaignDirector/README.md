@@ -48,6 +48,9 @@ secret), then `npx wrangler secret put ANTHROPIC_API_KEY`, then
   `platform/spend_YYYY-MM` ledger as the paid OTP messages (optimistic
   concurrency over Firestore REST on the edge), plus a per-user rate limit
   (6 burst, then one per 30 s). Ceiling reached → 429.
+- **Ward results:** `get_ward_results` serves JB Marks's certified 2026 result ward
+  by ward (turnout, winner, change since 2021, party votes), from the app's
+  `wardBacktest` via a drift-guarded snapshot.
 - **Counters are labelled tenant-wide**; requested wards are no longer echoed as
   if the figures were for them.
 
