@@ -53,7 +53,7 @@ const page = (path: string, name: string, description: string, indexable = true)
 export const STATIC_PAGES: PageMeta[] = [
   HOME,
   page('/for-campaigns', 'Campaign Software for Ward Candidates and Parties', 'Offline-first field operations, POPIA-by-design voter contact and party-funding tracking for ward candidates, parties and their teams.'),
-  page('/casework-tracker', 'Ward Casework and Service Delivery Platform, for Municipalities', 'In development: a ward casework platform for municipalities, with a pilot proposed with SALGA. Not yet built and not for sale. Register interest in the municipal pilot.'),
+  page('/casework-tracker', 'Ward Casework and Service Delivery Platform, for Municipalities', 'In development: a ward casework platform for municipalities, with a municipal pilot proposed. Not yet built and not for sale. Register interest in the municipal pilot.'),
   page('/casework-tracker/brochure', 'Ward Casework Pilot Summary', 'The proposed municipal ward casework pilot on one printable page: how a case is designed to move, the pilot scope and how to register interest. Save it as a PDF.'),
   page('/compliance', 'What We Do, and What We Will Not Claim', 'For treasurers and compliance officers: the Capability and Limitations Statement, where every row points to the test that proves it.'),
   page('/packages', 'One Price List, Published for Everyone', 'The same modules and terms for every party and every independent. Pilot prices on record, the full amount payable: no VAT is charged.'),

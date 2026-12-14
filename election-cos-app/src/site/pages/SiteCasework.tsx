@@ -139,7 +139,7 @@ export function SiteCasework() {
         </div>
       </section>
 
-      <CtaBand headingId="cta-h" heading="A Municipality, a Province or SALGA?">
+      <CtaBand headingId="cta-h" heading="A Municipality or a Province?">
         <Link to={CASEWORK_INTEREST_HREF} className="site-btn-primary">
           {CASEWORK_OFFER.cta}
         </Link>

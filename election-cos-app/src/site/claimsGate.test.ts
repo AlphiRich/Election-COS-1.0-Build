@@ -5,6 +5,7 @@ import {
   FORBIDDEN_CLAIMS,
   PARTY_NAMES,
   RAND_AMOUNT,
+  UNCONFIRMED_PARTNERS,
   WITHDRAWN_CASEWORK_OFFER,
   claimGate,
   gatedClaims,
@@ -124,7 +125,7 @@ describe('the withdrawn councillor casework offer (decisions E2b and D11)', () =
     for (const fine of [
       'No price is published.',
       'It is not sold to councillors.',
-      'In development: pilot proposed with SALGA',
+      'In development: municipal pilot proposed',
       '/casework-tracker',
       'R1,800 per ward licence',
       '4,488 wards',
@@ -143,6 +144,14 @@ describe('the withdrawn councillor casework offer (decisions E2b and D11)', () =
     }
     expect(scanned).toBeGreaterThan(15);
     for (const extra of CASEWORK_SURFACES.slice(MARKETING.length)) expect(code(extra), extra).not.toBeNull();
+  });
+
+  it('names no partner that has not agreed to be named', () => {
+    for (const file of CASEWORK_SURFACES) {
+      const src = code(file);
+      if (src === null) continue;
+      for (const re of UNCONFIRMED_PARTNERS) expect(src, `${file} ${re}`).not.toMatch(re);
+    }
   });
 
   it('puts no casework or councillor package on the published price list', () => {

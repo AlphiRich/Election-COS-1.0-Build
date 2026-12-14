@@ -158,7 +158,7 @@ export const SITE_NAV: NavGroup[] = [
    */
   {
     label: 'For Municipalities',
-    items: [{ label: 'Ward Casework Pilot', href: CASEWORK_PATH, hint: 'In development: a municipal pilot proposed with SALGA' }],
+    items: [{ label: 'Ward Casework Pilot', href: CASEWORK_PATH, hint: 'In development: a municipal pilot is proposed' }],
   },
 ];
 
@@ -333,10 +333,10 @@ export const FIELD_SAFEGUARDS = [
 export const CASEWORK_OFFER = {
   name: 'Ward Casework and Service Delivery Platform',
   audience: 'For Municipalities',
-  status: 'In development: pilot proposed with SALGA',
+  status: 'In development: municipal pilot proposed',
   summary:
-    "It is designed to turn a resident's service problem into a signed referral to the right municipal department, track it to resolution, and report ward and municipal performance to the Speaker, the municipal manager, provincial COGTA and SALGA.",
-  roles: 'Councillors and ward committees use it; municipalities buy it; SALGA champions it.',
+    "It is designed to turn a resident's service problem into a signed referral to the right municipal department, track it to resolution, and report ward and municipal performance to the Speaker, the municipal manager and provincial government.",
+  roles: 'Councillors and ward committees use it; municipalities buy it.',
   notBuilt:
     'The casework module itself is not yet built. It is planned on platform parts already built and tested as code in Election Campaign OS: offline capture and sync, server-decided access, municipality and ward scoping, and a hash-chained audit log.',
   cta: 'Register Interest in the Municipal Pilot',
@@ -396,7 +396,7 @@ export const PILOT_SCOPE = {
   in: [
     'Case capture, triage, councillor authorisation, signed referral and routing to municipal departments, with service standards and escalation',
     'Ward committee records: members, meetings, attendance, minutes, resolutions and reports',
-    'Dashboards for the Speaker, the municipal manager, provincial COGTA and SALGA',
+    'Dashboards for the Speaker, the municipal manager and provincial government',
     'English and Setswana',
   ],
   out: ['A public resident portal or WhatsApp reporting', 'Any election or campaign function'],
@@ -405,11 +405,11 @@ export const PILOT_SCOPE = {
 export const CASEWORK_FAQ = [
   {
     q: 'Can a Municipality Buy It Now?',
-    a: 'Not yet. The platform is in development and its casework module is not yet built. A pilot is proposed with SALGA. No price is published.',
+    a: 'Not yet. The platform is in development and its casework module is not yet built. A municipal pilot is proposed. No price is published.',
   },
   {
     q: 'Who Buys It, and Who Uses It?',
-    a: 'Municipalities buy it, with provincial COGTA and treasuries as possible sponsors, and SALGA champions it. Councillors, their offices, ward committees and municipal departments use it. It is not sold to councillors.',
+    a: 'Municipalities buy it. Councillors, their offices, ward committees and municipal departments use it. It is not sold to councillors.',
   },
   {
     q: 'Is It Part of Election Campaign OS?',
