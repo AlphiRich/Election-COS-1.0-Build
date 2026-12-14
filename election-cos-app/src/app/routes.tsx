@@ -33,6 +33,7 @@ import { ScenarioRunnerPage } from '@/modules/analytics/ScenarioRunnerPage';
 import { AnalystPage } from '@/modules/analyst/AnalystPage';
 import { DrillDownPage } from '@/modules/drilldown/DrillDownPage';
 import { HubPage } from '@/modules/hub/HubPage';
+import { TodayPage } from '@/modules/today/TodayPage';
 import { Lge2026ResultsPage } from '@/modules/lge2026/Lge2026ResultsPage';
 import { PartyProfilePage } from '@/modules/lge2026/PartyProfilePage';
 import { VoterIntelligencePage } from '@/modules/lge2026/VoterIntelligencePage';
