@@ -1,0 +1,89 @@
+name: firestore rules (emulator)
+
+# Runs the behavioural rules tests in election-cos-app/tools/voters-roll against
+# the real firestore.rules in the Firestore emulator. The app's own vitest only
+# checks the text of the rules; this proves what they allow and refuse.
+#
+# Uses a demo- project, so nothing here can reach a live Firebase project, and
+# no sign-in or secret is needed.
+
+on:
+  pull_request:
+    paths:
+      - 'election-cos-app/firestore.rules'
+      - 'election-cos-app/tools/voters-roll/**'
+      - '.github/workflows/rules-emulator.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'election-cos-app/firestore.rules'
+      - 'election-cos-app/tools/voters-roll/**'
+      - '.github/workflows/rules-emulator.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  rules:
+    name: rules tests in the Firestore emulator
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      KIT: ${{ github.workspace }}/../rules-kit
+      APP_RULES: ${{ github.workspace }}/election-cos-app/firestore.rules
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      # A separate folder, because @firebase/rules-unit-testing does not install
+      # against the app's own dependency tree.
+      - name: Set up the test kit
+        run: |
+          mkdir -p "$KIT/test"
+          cp election-cos-app/tools/voters-roll/*.emulator.ts "$KIT/test/"
+          cp "$APP_RULES" "$KIT/firestore.rules"
+          cd "$KIT"
+          cat > firebase.json <<'JSON'
+          {
+            "firestore": { "rules": "firestore.rules" },
+            "emulators": { "firestore": { "host": "127.0.0.1", "port": 8080 }, "ui": { "enabled": false } }
+          }
+          JSON
+          cat > vitest.config.mjs <<'JS'
+          export default { test: { include: ['test/**/*.emulator.ts'], fileParallelism: false, testTimeout: 20000, hookTimeout: 60000 } };
+          JS
+          npm init -y > /dev/null
+          npm install --no-audit --no-fund firebase@13.2.0 @firebase/rules-unit-testing@6.0.0 vitest@4.1.11 firebase-tools@15.39.0
+
+      - name: Run the rules tests
+        run: |
+          cd "$KIT"
+          npx firebase emulators:exec --only firestore --project demo-ecos-app \
+            "npx vitest run --reporter=verbose"
+
+      # A guard that has never failed is not a guard. Put the H2 defect back
+      # (scope tested on the incoming data only) and require the cross-ward
+      # tests to catch it.
+      - name: Prove the cross-ward guard fails on the old defect
+        run: |
+          cd "$KIT"
+          sed 's/return inScopeBefore(tid) && inScopeAfter(tid);/return inScopeAfter(tid);/' "$APP_RULES" > defect.rules
+          if cmp -s "$APP_RULES" defect.rules; then
+            echo "::error::updateInScope has changed shape; update this step so it still injects the defect"; exit 1
+          fi
+          set +e
+          APP_RULES="$KIT/defect.rules" npx firebase emulators:exec --only firestore --project demo-ecos-app \
+            "npx vitest run crossWardRules --reporter=verbose" > defect.log 2>&1
+          code=$?
+          set -e
+          grep -E 'refuses|allows|Tests ' defect.log || true
+          if [ "$code" -eq 0 ]; then echo "::error::The defect was NOT caught"; exit 1; fi
+          grep -Eq "(×|FAIL).*refuses overwriting another ward" defect.log \
+            || { echo "::error::The run failed for some other reason than the defect"; tail -60 defect.log; exit 1; }
+          echo "The defect is caught."
