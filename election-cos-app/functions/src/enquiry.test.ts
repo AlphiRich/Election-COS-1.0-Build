@@ -15,7 +15,7 @@ const good = {
   interest: 'Book a demo',
   demoWindow: 'Weekday mornings',
   consent: true,
-  consentVersion: '[V1.0]',
+  consentVersion: 'V1.0',
   turnstileToken: 'tok',
 };
 

@@ -24,17 +24,17 @@ describe('the enquiry client', () => {
     fd.set('name', 'A');
     fd.set('consent', 'on');
     fd.set('website', 'spam');
-    const p = enquiryPayload(fd, '[V1.0]', 'tok');
+    const p = enquiryPayload(fd, 'V1.0', 'tok');
     expect(p).toMatchObject({
       name: 'A',
       consent: true,
-      consentVersion: '[V1.0]',
+      consentVersion: 'V1.0',
       website: 'spam',
       turnstileToken: 'tok',
       marketingOptIn: false,
     });
     fd.delete('consent');
-    expect(enquiryPayload(fd, '[V1.0]', 'tok').consent).toBe(false);
+    expect(enquiryPayload(fd, 'V1.0', 'tok').consent).toBe(false);
   });
 
   it('reports success only when the server says ok, and never claims success on a network failure', async () => {
