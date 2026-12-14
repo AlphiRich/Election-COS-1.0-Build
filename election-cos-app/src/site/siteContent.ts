@@ -566,7 +566,7 @@ export const CONTACT_INTERESTS = [
 ];
 
 /** The consent wording version, recorded with every submission. */
-export const CONSENT_VERSION = '[V1.0]';
+export const CONSENT_VERSION = 'V1.0';
 
 export const MESSAGE_WARNING =
   "Please don't include your party, your political views or any voter's details.";

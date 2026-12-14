@@ -20,7 +20,7 @@ describe('handoff', () => {
     consent: 'on',
     website: 'bot-honeypot',
   });
-  const h = handoff(fd, true, '[V1.0]');
+  const h = handoff(fd, true, 'V1.0');
 
   it('goes to the sales mailbox and the sales WhatsApp line', () => {
     expect(SALES_MAILBOX).toBe('sales@electioncos.co.za');
@@ -37,7 +37,7 @@ describe('handoff', () => {
   });
 
   it('records consent and the wording version, and never copies the honeypot field', () => {
-    expect(h.body).toContain('Consent to be contacted about this request: yes (wording [V1.0])');
+    expect(h.body).toContain('Consent to be contacted about this request: yes (wording V1.0)');
     expect(h.body).toContain('Product updates: no');
     expect(h.body).not.toContain('bot-honeypot');
   });

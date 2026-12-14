@@ -147,12 +147,15 @@ describe('what the site will not do', () => {
       'claims · T-01 reference': CLAIM_ROWS[0].ref,
       'claims · T-06 reference': CLAIM_ROWS[5].ref,
       'information officer': INFORMATION_OFFICER,
-      'consent wording version': CONSENT_VERSION,
     };
 
     for (const [what, text] of Object.entries(open)) {
       expect(text, `${what} should still be a placeholder`).toMatch(PLACEHOLDER_RE);
     }
+  });
+
+  it('shows the confirmed consent wording version without placeholder brackets', () => {
+    expect(CONSENT_VERSION).toMatch(/^V\d+\.\d+$/);
   });
 
   it('has exactly the seven company addresses on electioncos.co.za, each with a purpose, and no other domain', () => {
