@@ -59,12 +59,14 @@ jobs:
           export default { test: { include: ['test/**/*.emulator.ts'], fileParallelism: false, testTimeout: 20000, hookTimeout: 60000 } };
           JS
           npm init -y > /dev/null
-          npm install --no-audit --no-fund firebase@13.2.0 @firebase/rules-unit-testing@6.0.0 vitest@4.1.11 firebase-tools@15.39.0
+          npm install --no-audit --no-fund firebase@13.2.0 @firebase/rules-unit-testing@6.0.0 vitest@4.1.11
+          # On its own: npm crashes resolving it together with the packages above.
+          npm install --global --no-audit --no-fund firebase-tools@15.39.0
 
       - name: Run the rules tests
         run: |
           cd "$KIT"
-          npx firebase emulators:exec --only firestore --project demo-ecos-app \
+          firebase emulators:exec --only firestore --project demo-ecos-app \
             "npx vitest run --reporter=verbose"
 
       # A guard that has never failed is not a guard. Put the H2 defect back
@@ -78,7 +80,7 @@ jobs:
             echo "::error::updateInScope has changed shape; update this step so it still injects the defect"; exit 1
           fi
           set +e
-          APP_RULES="$KIT/defect.rules" npx firebase emulators:exec --only firestore --project demo-ecos-app \
+          APP_RULES="$KIT/defect.rules" firebase emulators:exec --only firestore --project demo-ecos-app \
             "npx vitest run crossWardRules --reporter=verbose" > defect.log 2>&1
           code=$?
           set -e
