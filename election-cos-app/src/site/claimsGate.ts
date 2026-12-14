@@ -85,5 +85,12 @@ export const WITHDRAWN_CASEWORK_OFFER: readonly RegExp[] = [
   /\bward commitments?\b/i,
 ];
 
+/**
+ * Bodies that have not agreed to be named. The first casework rewrite said SALGA "champions" the platform and that a
+ * pilot was proposed with it, with no record that SALGA had agreed to either. Remove a name from this list only when that body has
+ * agreed in writing to be named.
+ */
+export const UNCONFIRMED_PARTNERS: readonly RegExp[] = [/\bSALGA\b/i, /South African Local Government Association/i];
+
 /** Any rand amount. Ward casework publishes no price (decision D8: a sponsor-funded pilot), so none may appear in it. */
 export const RAND_AMOUNT = /\bR\s?\d/;
