@@ -5,8 +5,8 @@
  * into the voters-roll toolkit's test/ folder, set APP_RULES to the absolute path of
  * election-cos-app/firestore.rules, start the Firestore emulator on 127.0.0.1:8080 and run it.
  *
- * Status when written: NOT YET RUN. The static guard in src/rulesAudit.test.ts covers the
- * rule text; this file is what proves the behaviour.
+ * .github/workflows/rules-emulator.yml does all of that on every change to the rules. The static guard in
+ * src/rulesAudit.test.ts covers the rule text; this file is what proves the behaviour.
  */
 import { readFileSync } from "node:fs";
 import { afterAll, beforeAll, describe, it } from "vitest";

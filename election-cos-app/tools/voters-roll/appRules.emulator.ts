@@ -6,7 +6,9 @@ import { doc, getDoc, setDoc, getDocs, query, collection, where, updateDoc, serv
 let env: RulesTestEnvironment;
 const RULES = process.env.APP_RULES ?? "../../../election-cos-app/firestore.rules"; // set APP_RULES to the absolute path
 const T = "t1";
-const claims = (o: object) => ({ tenantId: T, caps: ["roll.view", "roll.capture", "voters.view", "voters.edit"], geoScope: "VD", wardScope: "NW405-W31", vdScope: "86999001", ...o });
+// mfaRequired: false is what resolveCapabilities stamps on a canvasser. Without it tenantOK() refuses everything, and the
+// refusals below would pass for the wrong reason.
+const claims = (o: object) => ({ tenantId: T, mfaRequired: false, caps: ["roll.view", "roll.capture", "voters.view", "voters.edit"], geoScope: "VD", wardScope: "NW405-W31", vdScope: "86999001", ...o });
 const e = (o = {}) => ({ rollEdition: "E1", wardCode: "NW405-W31", vdCode: "86999001", addressId: "A1", surname: "X", fullNames: "Y", ...o });
 const ev = (o = {}) => ({ tenantId: T, kind: "VERIFY", rollEntryId: "r1", rollEdition: "E1", wardCode: "NW405-W31", vdCode: "86999001", uid: "u1", at: "2026-11-04T08:00:00Z", recordedAt: serverTimestamp(), ...o });
 
@@ -27,6 +29,7 @@ afterAll(() => env.cleanup());
 describe("app rules: roll", () => {
   const db = (c = {}) => env.authenticatedContext("u1", claims(c)).firestore();
   it("reads own ward+station entry in the active edition", () => assertSucceeds(getDoc(doc(db(), `tenants/${T}/roll_entries/in`))));
+  it("refuses a token that still owes its SMS code", () => assertFails(getDoc(doc(db({ mfaRequired: true }), `tenants/${T}/roll_entries/in`))));
   it("refuses another ward's entry (split-station case)", () => assertFails(getDoc(doc(db(), `tenants/${T}/roll_entries/otherWard`))));
   it("refuses another station", () => assertFails(getDoc(doc(db(), `tenants/${T}/roll_entries/otherVd`))));
   it("refuses a superseded edition", () => assertFails(getDoc(doc(db(), `tenants/${T}/roll_entries/old`))));
