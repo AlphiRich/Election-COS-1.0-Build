@@ -500,7 +500,8 @@ export const POPIA_POINTS = [
   'Voter and lead data are stored in Johannesburg; sign-in is the disclosed exception',
 ];
 
-export const INFORMATION_OFFICER = '[INFORMATION OFFICER NAME]';
+/** Supplied by the director on 14 Dec 2026. Registration with the Information Regulator is not claimed here. */
+export const INFORMATION_OFFICER = 'Alphina N. Dlutu';
 
 /* --------------------------------------------------------- packages */
 

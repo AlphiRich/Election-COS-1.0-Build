@@ -146,12 +146,15 @@ describe('what the site will not do', () => {
       'claims · sixth row': CLAIM_ROWS[5].does,
       'claims · T-01 reference': CLAIM_ROWS[0].ref,
       'claims · T-06 reference': CLAIM_ROWS[5].ref,
-      'information officer': INFORMATION_OFFICER,
     };
 
     for (const [what, text] of Object.entries(open)) {
       expect(text, `${what} should still be a placeholder`).toMatch(PLACEHOLDER_RE);
     }
+  });
+
+  it('names the Information Officer the director supplied', () => {
+    expect(INFORMATION_OFFICER).toBe('Alphina N. Dlutu');
   });
 
   it('shows the confirmed consent wording version without placeholder brackets', () => {
