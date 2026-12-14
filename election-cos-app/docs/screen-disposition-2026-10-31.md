@@ -102,6 +102,8 @@ the next reader.
   opens 5 November 2026, and the sales plan sets gate G0b at 50 paid ward
   commitments by 31 January 2027 (control sheet §42.4). Whether the *product*
   module will be ready by then is a build question, not a screen question.
+  *Superseded 8 Dec 2026:* the councillor offer and gate G0b are withdrawn
+  (decisions E2b and D11); ward casework is a separate municipal product (E06).
 - **Profile-screen scope** — whether `Voter` gains demographic or
   psychographic fields. A product decision (POPIA s 26 applies to political
   opinion), not a screen decision.

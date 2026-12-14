@@ -36,7 +36,7 @@
  */
 import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { SITE, SITE_NAV, whatsAppHref, type NavGroup } from './siteContent';
+import { CASEWORK_PATH, SITE, SITE_NAV, whatsAppHref, type NavGroup } from './siteContent';
 import whatsAppQr from './assets/whatsapp-qr.svg';
 import { AdConsentWithdrawLink } from './ads/ConsentBanner';
 import { VotingRibbon } from './VotingRibbon';
@@ -237,8 +237,8 @@ export function SiteFooter({
 
         <div className="flex flex-col gap-1.5">
           <span className="font-semibold text-paper">Company</span>
-          <Link to="/casework-tracker" className="text-line">
-            Casework Tracker
+          <Link to={CASEWORK_PATH} className="text-line">
+            Ward Casework Pilot
           </Link>
           <Link to="/packages" className="text-line">
             Packages

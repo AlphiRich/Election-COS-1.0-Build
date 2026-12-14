@@ -29,19 +29,20 @@ export const ROLES = [
   'Caucus office',
   'Party structure',
   'Independent candidate',
+  'Municipality or government body',
   'Media or academic',
   'Other',
 ] as const;
 
 export const INTERESTS = [
   'Book a demo',
-  'Councillor Casework Tracker',
   'Ward licence',
   'Municipal package',
   'Provincial package',
   'PPFA add-on consultation',
   'Capability and Limitations Statement',
   'Commission a research report',
+  'Municipal casework pilot: register interest',
 ] as const;
 
 const REPORT_INTEREST = /^report:[a-z0-9-]{1,60}$/;

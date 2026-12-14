@@ -70,7 +70,7 @@ export const CORPORATE = {
     {
       name: 'Election Campaign OS',
       stage: 'Beta · LGE 2026 field pilot',
-      body: 'Offline-first campaign, compliance and post-election ward-councillor casework. This product.',
+      body: 'Offline-first campaign operations and party-funding compliance for parties and independent candidates. This product.',
       href: '/for-campaigns',
     },
     {

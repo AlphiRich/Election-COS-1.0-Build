@@ -18,7 +18,9 @@ import {
   CONSENT_VERSION,
   INFORMATION_OFFICER,
   CLAIM_ROWS,
-  EXAMPLE_CASE,
+  CONTACT_INTERESTS,
+  CONTACT_ROLES,
+  EXAMPLE_DONOR,
   FUNDING_POINTS,
   FUNDING_SOURCE,
   HERO,
@@ -140,9 +142,7 @@ describe('what the site will not do', () => {
      * this list, which is the whole point of the list.
      */
     const open = {
-      'FAQ · onboarding': CASEWORK_FAQ[1].a,
-      'FAQ · data ownership': CASEWORK_FAQ[2].a,
-      'FAQ · handover': CASEWORK_FAQ[3].a,
+      'casework FAQ · data ownership': CASEWORK_FAQ[3].a,
       'claims · sixth row': CLAIM_ROWS[5].does,
       'claims · T-01 reference': CLAIM_ROWS[0].ref,
       'claims · T-06 reference': CLAIM_ROWS[5].ref,
@@ -210,9 +210,8 @@ describe('what the site will not do', () => {
   it('labels every example as invented, on every surface it appears', () => {
     // No real resident's complaint, and no real ward, goes on a sales
     // page. The canvas is explicit about this and so is the register.
-    expect(EXAMPLE_CASE.disclaimer.toLowerCase()).toContain('invented');
-    expect(EXAMPLE_CASE.where.toLowerCase()).toContain('example');
-    expect(EXAMPLE_CASE.office.toLowerCase()).toContain('ward 07');
+    expect(EXAMPLE_DONOR.disclaimer.toLowerCase()).toContain('invented');
+    expect(EXAMPLE_DONOR.reference).toMatch(/^Donor D-/);
   });
 
   it('names no party anywhere', () => {
@@ -262,17 +261,27 @@ describe('the one published price list', () => {
     expect(independent.price).toBe('R1,800');
   });
 
-  it('agrees with the Casework Tracker page on its own price', () => {
-    const tracker = PACKAGES.find((p) => p.pkg.includes('Casework'))!;
-    expect(tracker.price).toBe('R2,500');
-    expect(CASEWORK_FAQ[0].a).toContain('R2,500');
+  it('lists the campaign packages only: ward casework is a separate product with no published price', () => {
+    // The councillor casework row was withdrawn on 8 Dec 2026 (decisions E2b and D11). claimsGate.test.ts guards the
+    // wording; this pins the list itself.
+    expect(PACKAGES.map((p) => p.pkg)).toEqual(['Ward Licence', 'Ward Licences', 'Municipal Package', 'Provincial Package']);
+    expect(CASEWORK_FAQ[0].a).toContain('No price is published');
   });
 });
 
 describe('the WhatsApp route', () => {
   it('encodes the subject rather than pasting it into the URL', () => {
-    const href = whatsAppHref('Casework Tracker enquiry');
-    expect(href).toBe('https://wa.me/27824497310?text=Casework%20Tracker%20enquiry');
+    const href = whatsAppHref('Packages enquiry');
+    expect(href).toBe('https://wa.me/27824497310?text=Packages%20enquiry');
     expect(href).not.toContain(' ');
+  });
+});
+
+describe('the contact form and the enquiry service', () => {
+  it('offers only roles and interests the enquiry service accepts', () => {
+    // A choice the service refuses is a form that fails on Send. The service's lists are read as text so the site
+    // does not import server code.
+    const fn = readFileSync(path.join(ROOT, 'functions', 'src', 'enquiry.ts'), 'utf-8');
+    for (const v of [...CONTACT_ROLES, ...CONTACT_INTERESTS]) expect(fn, v).toContain(`'${v}'`);
   });
 });

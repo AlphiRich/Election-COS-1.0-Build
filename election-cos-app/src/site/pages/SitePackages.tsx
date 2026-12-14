@@ -7,11 +7,11 @@
  * so this page is the pledge made checkable: the same table, in the same
  * order, for everyone who loads it. The buyer column is a row header
  * (`<th scope="row">`) rather than a cell, so a screen reader announces
- * which package each price belongs to instead of reading five bare
+ * which package each price belongs to instead of reading bare
  * numbers.
  */
 import { Link } from 'react-router-dom';
-import { PACKAGES, VAT_NOTE } from '../siteContent';
+import { CASEWORK_PATH, PACKAGES, PACKAGES_CASEWORK_NOTE, VAT_NOTE } from '../siteContent';
 import { Eyebrow, SiteCard, SiteSection } from '../SiteChrome';
 
 export function SitePackages() {
@@ -31,7 +31,7 @@ export function SitePackages() {
       {/* ----------------------------------------------------- the list */}
       <SiteSection labelledBy="pk-h" className="pb-[72px]">
         <h2 id="pk-h" className="sr-only">
-          Five Buyer Packages
+          Four Buyer Packages
         </h2>
         <div className="overflow-x-auto rounded-[10px] border border-line bg-white">
           <table className="w-full min-w-[820px] border-collapse">
@@ -81,6 +81,12 @@ export function SitePackages() {
         <p className="mb-0 mt-3.5 text-site-caption text-slate">
           {VAT_NOTE} The PPFA Governance and Disclosure Add-on is priced after a scoping
           consultation with our engineering team.
+        </p>
+        <p className="mb-0 mt-2 text-site-caption text-slate">
+          {PACKAGES_CASEWORK_NOTE}{' '}
+          <Link to={CASEWORK_PATH} className="font-semibold">
+            About the municipal pilot
+          </Link>
         </p>
       </SiteSection>
 

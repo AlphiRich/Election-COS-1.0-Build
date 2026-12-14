@@ -3,7 +3,7 @@
  *
  * The front door is for the public: a voter, a journalist, somebody who
  * heard a figure on the radio and wants to know whether it is right. The
- * selling pages (Casework Tracker, Packages, Compliance) are one step
+ * selling pages (Packages, Compliance) are one step
  * away under `/for-campaigns`, because the people who pay for the
  * product are a small part of the people who will read this site, and
  * the site earns its keep by being useful to the rest.
@@ -144,10 +144,10 @@ export function SiteHome() {
         <div className="flex flex-wrap items-center justify-between gap-6 rounded-xl bg-ink p-10 text-paper">
           <div className="min-w-0 flex-[1_1_360px]">
             <h2 id="who-h" className="m-0 font-site-display text-site-h3">
-              Run a Ward Office or a Campaign?
+              Run a Campaign?
             </h2>
             <p className="mb-0 mt-1.5 text-site-base text-line">
-              Election Campaign OS is also the casework and compliance software behind this site,
+              Election Campaign OS is also the campaign and compliance software behind this site,
               offered to every party and independent on the same terms.
             </p>
           </div>

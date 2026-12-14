@@ -41,7 +41,7 @@ const t = (name: string) => `${name} | ${SITE_NAME}`;
 
 const HOME: PageMeta = {
   path: '/',
-  title: `${SITE_NAME} — campaign and casework software for South African local government`,
+  title: `${SITE_NAME} — campaign and compliance software for South African local government`,
   description:
     'Offline-first field operations, POPIA-by-design voter contact, party-funding tracking and signed council referrals. One published price list for every party and every independent.',
   indexable: true,
@@ -53,8 +53,8 @@ const page = (path: string, name: string, description: string, indexable = true)
 export const STATIC_PAGES: PageMeta[] = [
   HOME,
   page('/for-campaigns', 'Campaign Software for Ward Candidates and Parties', 'Offline-first field operations, POPIA-by-design voter contact and party-funding tracking for ward candidates, parties and their teams.'),
-  page('/casework-tracker', 'Every Case, Followed Through', 'A resident raises a problem at the door. Your office triages it, you authorise it, and a signed referral goes to the municipality, tracked until it is resolved.'),
-  page('/casework-tracker/brochure', 'Casework Tracker Brochure', 'The Councillor Casework Tracker on one printable page: how a case moves, the signed referral, the published price and how to start. Save it as a PDF.'),
+  page('/casework-tracker', 'Ward Casework and Service Delivery Platform, for Municipalities', 'In development: a ward casework platform for municipalities, with a pilot proposed with SALGA. Not yet built and not for sale. Register interest in the municipal pilot.'),
+  page('/casework-tracker/brochure', 'Ward Casework Pilot Summary', 'The proposed municipal ward casework pilot on one printable page: how a case is designed to move, the pilot scope and how to register interest. Save it as a PDF.'),
   page('/compliance', 'What We Do, and What We Will Not Claim', 'For treasurers and compliance officers: the Capability and Limitations Statement, where every row points to the test that proves it.'),
   page('/packages', 'One Price List, Published for Everyone', 'The same modules and terms for every party and every independent. Pilot prices on record, the full amount payable: no VAT is charged.'),
   page('/contact', 'Talk to Us', 'Talk to Election Campaign OS about your role and your wards, by form, email or WhatsApp.'),
