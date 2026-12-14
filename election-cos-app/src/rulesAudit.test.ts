@@ -100,6 +100,49 @@ describe('firestore.rules tenant isolation (static audit)', () => {
     expect(offenders).toEqual([]);
   });
 
+  /**
+   * Security review 2026-11-30, H2. An update that tests ward scope on the incoming data only
+   * lets a WARD/VD user overwrite another ward's record by sending its id with their own
+   * wardCode. Every update that tests scope on the incoming data must also test the STORED
+   * record (`resource.data`), directly or through updateInScope()/inScopeBefore().
+   */
+  it('checks the stored record’s scope on every scoped update (H2)', () => {
+    const offenders: string[] = [];
+    for (const b of tenantBlocks) {
+      for (const a of allows(b.body)) {
+        const kinds = /allow\s+([^:]*):/.exec(a)![1];
+        if (!/\b(update|write)\b/.test(kinds) || /if\s+false\s*;/.test(a)) continue;
+        const scopesIncoming = /inScope\(tid,\s*request\.resource\.data\)|inScopeAfter\(tid\)/.test(a);
+        const scopesStored = /inScope\(tid,\s*resource\.data\)|updateInScope\(tid\)|inScopeBefore\(tid\)/.test(a);
+        if (scopesIncoming && !scopesStored) offenders.push(`${b.path}: ${a.replace(/\s+/g, ' ')}`);
+      }
+    }
+    expect(offenders).toEqual([]);
+  });
+
+  it('scopes and tenant-locks updates on the five ward-scoped collections (H2)', () => {
+    for (const name of ['households', 'voters', 'diaryEntries', 'gatherings', 'tasks']) {
+      const b = tenantBlocks.find((x) => x.path.startsWith(`/tenants/{tid}/${name}/`));
+      expect(b, name).toBeTruthy();
+      const updates = allows(b!.body).filter((a) => /\bupdate\b/.test(/allow\s+([^:]*):/.exec(a)![1]));
+      expect(updates.length, name).toBeGreaterThan(0);
+      for (const u of updates) {
+        expect(u, name).toMatch(/updateInScope\(tid\)/);
+        expect(u, name).toMatch(/tenantFieldUnchanged\(\)/);
+      }
+    }
+  });
+
+  it('defines the H2 helpers against both sides of the write', () => {
+    const src = strip(rules);
+    expect(src).toMatch(/function inScopeBefore\(tid\)\s*\{\s*return inScope\(tid, resource\.data\);/);
+    expect(src).toMatch(/function inScopeAfter\(tid\)\s*\{\s*return inScope\(tid, request\.resource\.data\);/);
+    expect(src).toMatch(/function updateInScope\(tid\)\s*\{\s*return inScopeBefore\(tid\) && inScopeAfter\(tid\);/);
+    expect(src).toMatch(
+      /function tenantFieldUnchanged\(\)\s*\{\s*return request\.resource\.data\.get\('tenantId', null\) == resource\.data\.get\('tenantId', null\);/,
+    );
+  });
+
   it('keeps the public enquiries collection closed to every client', () => {
     const e = all.find((b) => b.path === '/enquiries/{enquiryId}');
     expect(e).toBeTruthy();
