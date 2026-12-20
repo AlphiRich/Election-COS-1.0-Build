@@ -9,7 +9,7 @@
  *
  * - 'hidden'  : the row's wording is still a placeholder → not rendered
  * - 'pending' : wording exists but the LEG-03 reference is unfilled →
- *               rendered, labelled as a draft awaiting its check
+ *               rendered without the reference, labelled as a draft
  * - 'passed'  : wording and reference both present
  */
 import { PLACEHOLDER_RE, type ClaimRow } from './siteContent';
