@@ -8,10 +8,11 @@
  * Every other page makes a claim; this one bounds them. The canvas's
  * own note says the rows are drafted from the white paper and must be
  * matched word-for-word to IC-ECOS-LEG-03 with each test reference
- * filled in, so they are published exactly as drafted — references
- * still bracketed — and the caption names the date they were drawn
- * from. A bracketed reference on a live page is a visible debt; an
- * invented one would be a false citation on a compliance statement.
+ * filled in, so the wording is published exactly as drafted and the
+ * caption names the date it was drawn from. A reference still in
+ * brackets is not printed: it means nothing to a visitor. The debt
+ * stays visible as "Draft: check pending" on that row, and the
+ * reference prints by itself once it is filled in.
  *
  * R200,000 and R30,000,000 are the current gazetted figures and match
  * `ppfaDefaults.ts`. `siteContent.test.ts` holds this page to them,
@@ -61,7 +62,7 @@ export function SiteCompliance() {
           What We Do, and What We Will Not Claim.
         </h1>
         <p className="m-0 max-w-[36em] text-site-lead">
-          For treasurers and compliance officers. Every row below points to the test that proves it.
+          For treasurers and compliance officers. Each row below says whether its check is complete.
         </p>
       </SiteSection>
 
@@ -91,7 +92,7 @@ export function SiteCompliance() {
                   What We Will Not Claim
                 </th>
                 <th scope="col" className="px-5 py-3.5">
-                  Test Reference
+                  Check
                 </th>
               </tr>
             </thead>
@@ -105,12 +106,11 @@ export function SiteCompliance() {
                       <span>{r.not}</span>
                     </span>
                   </td>
-                  <td className="px-5 py-4 font-mono text-site-caption text-teal">
-                    {r.ref}
-                    {gate === 'pending' && (
-                      <span className="mt-1 block font-body text-site-micro text-slate">
-                        Draft: check pending
-                      </span>
+                  <td className="px-5 py-4 text-site-caption">
+                    {gate === 'pending' ? (
+                      <span className="text-slate">Draft: check pending</span>
+                    ) : (
+                      <span className="font-mono text-teal">{r.ref}</span>
                     )}
                   </td>
                 </tr>
